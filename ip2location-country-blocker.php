@@ -3,13 +3,18 @@
  * Plugin Name: IP2Location Country Blocker
  * Plugin URI: http://ip2location.com/tutorials/wordpress-ip2location-country-blocker
  * Description: Block visitors from accessing your website or admin area by their country.
- * Version: 2.7.4
+ * Version: 2.7.5
  * Author: IP2Location
  * Author URI: http://www.ip2location.com
  */
 
 defined( 'DS' ) or define( 'DS', DIRECTORY_SEPARATOR );
 define( 'IP2LOCATION_COUNTRY_BLOCKER_ROOT', dirname( __FILE__ ) . DS );
+
+// For development usage
+if ( isset( $_SERVER['DEV_MODE'] ) ) {
+	$_SERVER['REMOTE_ADDR'] = '8.8.8.8';
+}
 
 // Initial IP2LocationCountryBlocker class.
 $ip2location_country_blocker = new IP2LocationCountryBlocker();
@@ -280,7 +285,7 @@ class IP2LocationCountryBlocker {
 				$wpdb->query( 'DELETE FROM ' . $wpdb->prefix . 'ip2location_country_blocker_log WHERE date_created <="' . date( 'Y-m-d H:i:s', strtotime( '-30 days' ) ) . '"' );
 
 				// Prepare logs for last 30 days.
-				$results = $wpdb->get_results( 'SELECT DATE_FORMAT(date_created, "%Y-%m-%d") AS date, side, COUNT(*) AS total FROM ' . $wpdb->prefix . 'ip2location_country_blocker_log GROUP BY date,side ORDER BY date', OBJECT );
+				$results = $wpdb->get_results( 'SELECT DATE_FORMAT(date_created, "%Y-%m-%d") AS date, side, COUNT(*) AS total FROM ' . $wpdb->prefix . 'ip2location_country_blocker_log GROUP BY date, side ORDER BY date', OBJECT );
 
 				$lines = array();
 				for ( $d = 30; $d > 0; $d-- ) {
@@ -309,7 +314,7 @@ class IP2LocationCountryBlocker {
 				$totals = array();
 
 				// Prepare blocked countries.
-				$results = $wpdb->get_results( 'SELECT country_code,COUNT(*) AS total FROM ' . $wpdb->prefix . 'ip2location_country_blocker_log GROUP BY country_code ORDER BY total DESC;', OBJECT );
+				$results = $wpdb->get_results( 'SELECT country_code, COUNT(*) AS total FROM ' . $wpdb->prefix . 'ip2location_country_blocker_log GROUP BY country_code ORDER BY total DESC;', OBJECT );
 
 				foreach ( $results as $result ) {
 					$countries[] = $this->get_country_name( $result->country_code );
@@ -924,11 +929,11 @@ class IP2LocationCountryBlocker {
 				return;
 			}
 
-			if ( $this->is_in_list( $this->get_ip(), 'backend_ip_blacklist' ) ) {
-				$this->block_backend();
-			}
-
 			$result = $this->get_location( $this->get_ip() );
+
+			if ( $this->is_in_list( $this->get_ip(), 'backend_ip_blacklist' ) ) {
+				$this->block_backend( $result['country_code'], $result['country_name'] );
+			}
 
 			$banlist = get_option( 'ip2location_country_blocker_backend_banlist' );
 
@@ -961,16 +966,16 @@ class IP2LocationCountryBlocker {
 				return;
 			}
 
-			if ( $this->is_in_list( $this->get_ip(), 'frontend_ip_blacklist' ) ) {
-				$this->block_frontend();
-			}
-
 			$result = $this->get_location( $this->get_ip() );
+
+			if ( $this->is_in_list( $this->get_ip(), 'frontend_ip_blacklist' ) ) {
+				$this->block_frontend( $result['country_code'], $result['country_name'] );
+			}
 
 			$banlist = get_option( 'ip2location_country_blocker_frontend_banlist' );
 
 			if (  is_array( $banlist ) && $this->check_list( $result['country_code'], $banlist, get_option( 'ip2location_country_blocker_frontend_block_mode' ) ) ) {
-				$this->block_frontend();
+				$this->block_frontend( $result['country_code'], $result['country_name'] );
 			}
 		}
 	}
@@ -1165,7 +1170,7 @@ class IP2LocationCountryBlocker {
 		global $wpdb;
 
 		if ( get_option( 'ip2location_country_blocker_log_enabled' ) ) {
-			$wpdb->query( 'INSERT INTO ' . $wpdb->prefix . 'ip2location_country_blocker_log (ip_address, country_code, side, page, date_created) VALUES ("' . $this->get_ip() . '", "' . $result['country_code'] . '", 2, "' . basename( home_url( add_query_arg( NULL, NULL ) ) ) . '", "' . date( 'Y-m-d H:i:s' ) . '")' );
+			$wpdb->query( 'INSERT INTO ' . $wpdb->prefix . 'ip2location_country_blocker_log (ip_address, country_code, side, page, date_created) VALUES ("' . $this->get_ip() . '", "' . $country_code . '", 2, "' . basename( home_url( add_query_arg( NULL, NULL ) ) ) . '", "' . date( 'Y-m-d H:i:s' ) . '")' );
 		}
 
 		if ( filter_var( get_option( 'ip2location_country_blocker_email_notification' ), FILTER_VALIDATE_EMAIL ) ) {
@@ -1209,11 +1214,11 @@ class IP2LocationCountryBlocker {
 		}
 	}
 
-	private function block_frontend() {
+	private function block_frontend( $country_code, $country_name ) {
 		global $wpdb;
 
 		if ( get_option( 'ip2location_country_blocker_log_enabled' ) ) {
-			$wpdb->query( 'INSERT INTO ' . $wpdb->prefix . 'ip2location_country_blocker_log (ip_address, country_code, side, page, date_created) VALUES ("' . $this->get_ip() . '", "' . $result['country_code'] . '", 1, "' . basename( home_url( add_query_arg( NULL, NULL ) ) ) . '", "' . date( 'Y-m-d H:i:s' ) . '")' );
+			$wpdb->query( 'INSERT INTO ' . $wpdb->prefix . 'ip2location_country_blocker_log (ip_address, country_code, side, page, date_created) VALUES ("' . $this->get_ip() . '", "' . $country_code . '", 1, "' . basename( home_url( add_query_arg( NULL, NULL ) ) ) . '", "' . date( 'Y-m-d H:i:s' ) . '")' );
 		}
 
 		if ( get_option( 'ip2location_country_blocker_frontend_option' ) == 1 ) {
@@ -1249,11 +1254,7 @@ class IP2LocationCountryBlocker {
 	}
 
 	private function is_bot() {
-		if ( preg_match('/apple|baidu|bingbot|facebookexternalhit|googlebot|-google|ia_archiver|msnbot|naverbot|pingdom|seznambot|slurp|teoma|twitter|yandex|yeti/i', $this->get_user_agent()) ) {
-			return true;
-		}
-
-		return false;
+		return preg_match( '/baidu|bingbot|facebookexternalhit|googlebot|-google|ia_archiver|msnbot|naverbot|pingdom|seznambot|slurp|teoma|twitter|yandex|yeti/i', $this->get_user_agent() );
 	}
 
 	private function get_user_agent() {
