@@ -3,7 +3,7 @@
  * Plugin Name: IP2Location Country Blocker
  * Plugin URI: http://ip2location.com/tutorials/wordpress-ip2location-country-blocker
  * Description: Block visitors from accessing your website or admin area by their country.
- * Version: 2.7.5
+ * Version: 2.8.0
  * Author: IP2Location
  * Author URI: http://www.ip2location.com
  */
@@ -32,6 +32,15 @@ class IP2LocationCountryBlocker {
 	protected $global_status = '';
 
 	private $countries = array( 'AF' => 'Afghanistan','AL' => 'Albania','DZ' => 'Algeria','AS' => 'American Samoa','AD' => 'Andorra','AO' => 'Angola','AI' => 'Anguilla','AQ' => 'Antarctica','AG' => 'Antigua and Barbuda','AR' => 'Argentina','AM' => 'Armenia','AW' => 'Aruba','AU' => 'Australia','AT' => 'Austria','AZ' => 'Azerbaijan','BS' => 'Bahamas','BH' => 'Bahrain','BD' => 'Bangladesh','BB' => 'Barbados','BY' => 'Belarus','BE' => 'Belgium','BZ' => 'Belize','BJ' => 'Benin','BM' => 'Bermuda','BT' => 'Bhutan','BO' => 'Bolivia','BA' => 'Bosnia and Herzegovina','BW' => 'Botswana','BV' => 'Bouvet Island','BR' => 'Brazil','IO' => 'British Indian Ocean Territory','BN' => 'Brunei Darussalam','BG' => 'Bulgaria','BF' => 'Burkina Faso','BI' => 'Burundi','KH' => 'Cambodia','CM' => 'Cameroon','CA' => 'Canada','CV' => 'Cape Verde','KY' => 'Cayman Islands','CF' => 'Central African Republic','TD' => 'Chad','CL' => 'Chile','CN' => 'China','CX' => 'Christmas Island','CC' => 'Cocos (Keeling) Islands','CO' => 'Colombia','KM' => 'Comoros','CG' => 'Congo','CK' => 'Cook Islands','CR' => 'Costa Rica','CI' => 'Cote D\'Ivoire','HR' => 'Croatia','CU' => 'Cuba','CY' => 'Cyprus','CZ' => 'Czech Republic','CD' => 'Democratic Republic of Congo','DK' => 'Denmark','DJ' => 'Djibouti','DM' => 'Dominica','DO' => 'Dominican Republic','TP' => 'East Timor','EC' => 'Ecuador','EG' => 'Egypt','SV' => 'El Salvador','GQ' => 'Equatorial Guinea','ER' => 'Eritrea','EE' => 'Estonia','ET' => 'Ethiopia','FK' => 'Falkland Islands (Malvinas)','FO' => 'Faroe Islands','FJ' => 'Fiji','FI' => 'Finland','FR' => 'France','FX' => 'France, Metropolitan','GF' => 'French Guiana','PF' => 'French Polynesia','TF' => 'French Southern Territories','GA' => 'Gabon','GM' => 'Gambia','GE' => 'Georgia','DE' => 'Germany','GH' => 'Ghana','GI' => 'Gibraltar','GR' => 'Greece','GL' => 'Greenland','GD' => 'Grenada','GP' => 'Guadeloupe','GU' => 'Guam','GT' => 'Guatemala','GN' => 'Guinea','GW' => 'Guinea-bissau','GY' => 'Guyana','HT' => 'Haiti','HM' => 'Heard and Mc Donald Islands','HN' => 'Honduras','HK' => 'Hong Kong','HU' => 'Hungary','IS' => 'Iceland','IN' => 'India','ID' => 'Indonesia','IR' => 'Iran (Islamic Republic of)','IQ' => 'Iraq','IE' => 'Ireland','IL' => 'Israel','IT' => 'Italy','JM' => 'Jamaica','JP' => 'Japan','JO' => 'Jordan','KZ' => 'Kazakhstan','KE' => 'Kenya','KI' => 'Kiribati','KR' => 'Korea, Republic of','KW' => 'Kuwait','KG' => 'Kyrgyzstan','LA' => 'Lao People\'s Democratic Republic','LV' => 'Latvia','LB' => 'Lebanon','LS' => 'Lesotho','LR' => 'Liberia','LY' => 'Libyan Arab Jamahiriya','LI' => 'Liechtenstein','LT' => 'Lithuania','LU' => 'Luxembourg','MO' => 'Macau','MK' => 'Macedonia','MG' => 'Madagascar','MW' => 'Malawi','MY' => 'Malaysia','MV' => 'Maldives','ML' => 'Mali','MT' => 'Malta','MH' => 'Marshall Islands','MQ' => 'Martinique','MR' => 'Mauritania','MU' => 'Mauritius','YT' => 'Mayotte','MX' => 'Mexico','FM' => 'Micronesia, Federated States of','MD' => 'Moldova, Republic of','MC' => 'Monaco','MN' => 'Mongolia','MS' => 'Montserrat','MA' => 'Morocco','MZ' => 'Mozambique','MM' => 'Myanmar','NA' => 'Namibia','NR' => 'Nauru','NP' => 'Nepal','NL' => 'Netherlands','AN' => 'Netherlands Antilles','NC' => 'New Caledonia','NZ' => 'New Zealand','NI' => 'Nicaragua','NE' => 'Niger','NG' => 'Nigeria','NU' => 'Niue','NF' => 'Norfolk Island','KP' => 'North Korea','MP' => 'Northern Mariana Islands','NO' => 'Norway','OM' => 'Oman','PK' => 'Pakistan','PW' => 'Palau','PA' => 'Panama','PG' => 'Papua New Guinea','PY' => 'Paraguay','PE' => 'Peru','PH' => 'Philippines','PN' => 'Pitcairn','PL' => 'Poland','PT' => 'Portugal','PR' => 'Puerto Rico','QA' => 'Qatar','RE' => 'Reunion','RO' => 'Romania','RU' => 'Russian Federation','RW' => 'Rwanda','KN' => 'Saint Kitts and Nevis','LC' => 'Saint Lucia','VC' => 'Saint Vincent and the Grenadines','WS' => 'Samoa','SM' => 'San Marino','ST' => 'Sao Tome and Principe','SA' => 'Saudi Arabia','SN' => 'Senegal','SC' => 'Seychelles','SL' => 'Sierra Leone','SG' => 'Singapore','SK' => 'Slovak Republic','SI' => 'Slovenia','SB' => 'Solomon Islands','SO' => 'Somalia','ZA' => 'South Africa','GS' => 'South Georgia And The South Sandwich Islands','ES' => 'Spain','LK' => 'Sri Lanka','SH' => 'St. Helena','PM' => 'St. Pierre and Miquelon','SD' => 'Sudan','SR' => 'Suriname','SJ' => 'Svalbard and Jan Mayen Islands','SZ' => 'Swaziland','SE' => 'Sweden','CH' => 'Switzerland','SY' => 'Syrian Arab Republic','TW' => 'Taiwan','TJ' => 'Tajikistan','TZ' => 'Tanzania, United Republic of','TH' => 'Thailand','TG' => 'Togo','TK' => 'Tokelau','TO' => 'Tonga','TT' => 'Trinidad and Tobago','TN' => 'Tunisia','TR' => 'Turkey','TM' => 'Turkmenistan','TC' => 'Turks and Caicos Islands','TV' => 'Tuvalu','UG' => 'Uganda','UA' => 'Ukraine','AE' => 'United Arab Emirates','GB' => 'United Kingdom','US' => 'United States','UM' => 'United States Minor Outlying Islands','UY' => 'Uruguay','UZ' => 'Uzbekistan','VU' => 'Vanuatu','VA' => 'Vatican City State (Holy See)','VE' => 'Venezuela','VN' => 'Viet Nam','VG' => 'Virgin Islands (British)','VI' => 'Virgin Islands (U.S.)','WF' => 'Wallis and Futuna Islands','EH' => 'Western Sahara','YE' => 'Yemen','YU' => 'Yugoslavia','ZM' => 'Zambia','ZW' => 'Zimbabwe' );
+
+	private $robots = [
+		'baidu'		=> 'Baidu',
+		'bingbot'	=> 'Bing',
+		'google'	=> 'Google',
+		'msnbot'	=> 'MSN',
+		'slurp'		=> 'Yahoo',
+		'yandex'	=> 'Yandex',
+	];
 
 	public function __construct() {
 		// Make sure this plugin loaded as first priority.
@@ -113,6 +122,8 @@ class IP2LocationCountryBlocker {
 				$backend_ip_blacklist = ( isset( $_POST['backend_ip_blacklist'] ) ) ? $_POST['backend_ip_blacklist'] : get_option( 'ip2location_country_blocker_backend_ip_blacklist' );
 				$backend_ip_whitelist = ( isset( $_POST['backend_ip_whitelist'] ) ) ? $_POST['backend_ip_whitelist'] : get_option( 'ip2location_country_blocker_backend_ip_whitelist' );
 				$backend_skip_bots = ( isset( $_POST['submit'] ) && isset( $_POST['backend_skip_bots'] ) ) ? 1 : ( ( ( isset( $_POST['submit'] ) && !isset( $_POST['backend_skip_bots'] ) ) ) ? 0 : get_option( 'ip2location_country_blocker_backend_skip_bots' ) );
+				$backend_bots_list = ( isset( $_POST['backend_bots_list'] ) ) ? $_POST['backend_bots_list'] : ( !isset( $_POST['submit'] ) ? get_option( 'ip2location_country_blocker_backend_bots_list' ) : ''  );
+				$backend_bots_list = ( !is_array( $backend_bots_list ) ) ? array( $backend_bots_list ) : $backend_bots_list;
 
 				$result = $this->get_location( $this->get_ip() );
 				$my_country_code = $result['country_code'];
@@ -142,6 +153,7 @@ class IP2LocationCountryBlocker {
 						update_option( 'ip2location_country_blocker_backend_ip_blacklist', $backend_ip_blacklist );
 						update_option( 'ip2location_country_blocker_backend_ip_whitelist', $backend_ip_whitelist );
 						update_option( 'ip2location_country_blocker_backend_skip_bots', $backend_skip_bots );
+						update_option( 'ip2location_country_blocker_backend_bots_list', $backend_bots_list );
 
 						$backend_status = '
 						<div id="message" class="updated">
@@ -174,14 +186,14 @@ class IP2LocationCountryBlocker {
 								<td>
 									<fieldset>
 										<legend class="screen-reader-text"><span>Blocking Mode</span></legend>
-										<label><input type="radio" name="backend_block_mode" value="1"' . ( ( $backend_block_mode == 1 ) ? ' checked' : '' ) . ' /> Block countries listed below.</label><br />
-										<label><input type="radio" name="backend_block_mode" value="2"' . ( ( $backend_block_mode == 2 ) ? ' checked' : '' ) . ' /> Block all countries <strong>except</strong> countries listed below.</label>
+										<label><input type="radio" name="backend_block_mode" value="1"' . ( ( $backend_block_mode == 1 ) ? ' checked' : '' ) . ' class="input-field" /> Block countries listed below.</label><br />
+										<label><input type="radio" name="backend_block_mode" value="2"' . ( ( $backend_block_mode == 2 ) ? ' checked' : '' ) . ' class="input-field" /> Block all countries <strong>except</strong> countries listed below.</label>
 									</fieldset>
 								</td>
 							</tr>
 							<tr>
 								<td>
-									<select name="backend_ban_list[]" id="backend_ban_list" data-placeholder="Choose Country..." multiple="true" class="chosen">';
+									<select name="backend_ban_list[]" id="backend_ban_list" data-placeholder="Choose Country..." multiple="true" class="chosen input-field">';
 
 									foreach ( $this->countries as $country_code => $country_name ) {
 										echo '
@@ -195,9 +207,22 @@ class IP2LocationCountryBlocker {
 							<tr>
 								<td>
 									<label for="backend_skip_bots">
-										<input type="checkbox" name="backend_skip_bots" id="backend_skip_bots"' . ( ( $backend_skip_bots ) ? ' checked' : '' ) . '>
-										Do not block bots and crawlers.
+										<input type="checkbox" name="backend_skip_bots" id="backend_skip_bots"' . ( ( $backend_skip_bots ) ? ' checked' : '' ) . ' class="input-field">
+										Do not block the below bots and crawlers.
 									</label>
+								</td>
+							</tr>
+							<tr>
+								<td>
+									<select name="backend_bots_list[]" id="backend_bots_list" data-placeholder="Choose Robot..." multiple="true" class="chosen input-field">';
+
+									foreach ( $this->robots as $robot_code => $robot_name ) {
+										echo '
+											<option value="' . $robot_code . '"' . ( ( $this->is_in_array( $robot_code, $backend_bots_list ) ) ? ' selected' : '' ) . '> ' . $robot_name . '</option>';
+									}
+
+				echo '
+									</select>
 								</td>
 							</tr>
 							<tr>
@@ -208,14 +233,14 @@ class IP2LocationCountryBlocker {
 										<legend class="screen-reader-text"><span>Error Option</span></legend>
 
 										<label>
-											<input type="radio" name="backend_option" id="backend_option_1" value="1"' . ( ( $backend_option == 1 ) ? ' checked' : '' ) . '>
+											<input type="radio" name="backend_option" id="backend_option_1" value="1"' . ( ( $backend_option == 1 ) ? ' checked' : '' ) . ' class="input-field">
 											Default Error 403 Page
 										</label>
 										<br />
 										<label>
-											<input type="radio" name="backend_option" id="backend_option_2" value="2"' . ( ( $backend_option == 2 ) ? ' checked' : '' ) . '>
+											<input type="radio" name="backend_option" id="backend_option_2" value="2"' . ( ( $backend_option == 2 ) ? ' checked' : '' ) . ' class="input-field">
 											Custom Error Page:
-											<select name="backend_error_page" id="backend_error_page">';
+											<select name="backend_error_page" id="backend_error_page" class="input-field">';
 
 											$pages = get_pages( array( 'post_status' => 'publish,private' ) );
 
@@ -229,9 +254,9 @@ class IP2LocationCountryBlocker {
 										</label>
 										<br />
 										<label>
-											<input type="radio" name="backend_option" id="backend_option_3" value="3"' . ( ( $backend_option == 3 ) ? ' checked' : '' ) . '>
+											<input type="radio" name="backend_option" id="backend_option_3" value="3"' . ( ( $backend_option == 3 ) ? ' checked' : '' ) . ' class="input-field">
 											URL:
-											<input type="text" name="backend_redirect_url" id="backend_redirect_url" value="' . $backend_redirect_url . '" class="regular-text code" />
+											<input type="text" name="backend_redirect_url" id="backend_redirect_url" value="' . $backend_redirect_url . '" class="regular-text code input-field" />
 										</label>
 									</fieldset>
 								</td>
@@ -239,7 +264,7 @@ class IP2LocationCountryBlocker {
 							<tr>
 								<td>
 									Secret code to bypass validation (Max 20 characters):<br />
-									<input type="text" name="bypass_code" id="bypass_code" maxlength="20" value="' . $bypass_code . '" class="regular-text code" />
+									<input type="text" name="bypass_code" id="bypass_code" maxlength="20" value="' . $bypass_code . '" class="regular-text code input-field" />
 									<p class="description">
 										To bypass the validation, append the secret_code with value to wp-login.php page. For example, http://www.example.com/wp-login.php?<code>secret_code=1234567</code>
 									</p>
@@ -252,6 +277,7 @@ class IP2LocationCountryBlocker {
 									<fieldset>
 										<legend class="screen-reader-text"><span>Blacklist</span></legend>
 										<input type="text" name="backend_ip_blacklist" id="backend_ip_blacklist" value="' . $backend_ip_blacklist . '" class="regular-text ip-address-list" />
+										<p class="description">Use asterisk (*) for wildcard matching. E.g.: 8.8.8.* will match IP from 8.8.8.0 to 8.8.8.255.</p>
 									</fieldset>
 								</td>
 							</tr>
@@ -263,6 +289,7 @@ class IP2LocationCountryBlocker {
 									<fieldset>
 										<legend class="screen-reader-text"><span>Blacklist</span></legend>
 										<input type="text" name="backend_ip_whitelist" id="backend_ip_whitelist" value="' . $backend_ip_whitelist . '" class="regular-text ip-address-list" />
+										<p class="description">Use asterisk (*) for wildcard matching. E.g.: 8.8.8.* will match IP from 8.8.8.0 to 8.8.8.255.</p>
 									</fieldset>
 								</td>
 							</tr>
@@ -730,6 +757,8 @@ class IP2LocationCountryBlocker {
 				$frontend_ip_whitelist = ( isset( $_POST['frontend_ip_whitelist'] ) ) ? $_POST['frontend_ip_whitelist'] : get_option( 'ip2location_country_blocker_frontend_ip_whitelist' );
 				$enable_frontend_logged_user_whitelist = ( isset( $_POST['submit'] ) && isset( $_POST['enable_frontend_logged_user_whitelist'] ) ) ? 1 : ( ( ( isset( $_POST['submit'] ) && !isset( $_POST['enable_frontend_logged_user_whitelist'] ) ) ) ? 0 : ( ( get_option( 'ip2location_country_blocker_frontend_whitelist_logged_user' ) !== false ) ? get_option( 'ip2location_country_blocker_frontend_whitelist_logged_user' ) : 1 ) );
 				$frontend_skip_bots = ( isset( $_POST['submit'] ) && isset( $_POST['frontend_skip_bots'] ) ) ? 1 : ( ( ( isset( $_POST['submit'] ) && !isset( $_POST['frontend_skip_bots'] ) ) ) ? 0 : get_option( 'ip2location_country_blocker_frontend_skip_bots' ) );
+				$frontend_bots_list = ( isset( $_POST['frontend_bots_list'] ) ) ? $_POST['frontend_bots_list'] : ( !isset( $_POST['submit'] ) ? get_option( 'ip2location_country_blocker_frontend_bots_list' ) : ''  );
+				$frontend_bots_list = ( !is_array( $frontend_bots_list ) ) ? array( $frontend_bots_list ) : $frontend_bots_list;
 
 				if ( isset( $_POST['submit'] ) ) {
 					if ( $frontend_option == 2 && !filter_var( $frontend_error_page, FILTER_VALIDATE_URL ) ) {
@@ -755,6 +784,7 @@ class IP2LocationCountryBlocker {
 						update_option( 'ip2location_country_blocker_frontend_ip_whitelist', $frontend_ip_whitelist );
 						update_option( 'ip2location_country_blocker_frontend_whitelist_logged_user', $enable_frontend_logged_user_whitelist );
 						update_option( 'ip2location_country_blocker_frontend_skip_bots', $frontend_skip_bots );
+						update_option( 'ip2location_country_blocker_frontend_bots_list', $frontend_bots_list );
 
 						$frontend_status = '
 						<div id="message" class="updated">
@@ -785,14 +815,14 @@ class IP2LocationCountryBlocker {
 								<td>
 									<fieldset>
 										<legend class="screen-reader-text"><span>Blocking Mode</span></legend>
-										<label><input type="radio" name="frontend_block_mode" value="1"' . ( ( $frontend_block_mode == 1 ) ? ' checked' : '' ) . ' /> Block countries listed below.</label><br />
-										<label><input type="radio" name="frontend_block_mode" value="2"' . ( ( $frontend_block_mode == 2 ) ? ' checked' : '' ) . ' /> Block all countries <strong>except</strong> countries listed below.</label>
+										<label><input type="radio" name="frontend_block_mode" value="1"' . ( ( $frontend_block_mode == 1 ) ? ' checked' : '' ) . ' class="input-field" /> Block countries listed below.</label><br />
+										<label><input type="radio" name="frontend_block_mode" value="2"' . ( ( $frontend_block_mode == 2 ) ? ' checked' : '' ) . ' class="input-field" /> Block all countries <strong>except</strong> countries listed below.</label>
 									</fieldset>
 								</td>
 							</tr>
 							<tr>
 								<td>
-									<select name="frontend_ban_list[]" id="frontend_ban_list" data-placeholder="Choose Country..." multiple="true" class="chosen">';
+									<select name="frontend_ban_list[]" id="frontend_ban_list" data-placeholder="Choose Country..." multiple="true" class="chosen input-field">';
 
 									foreach ( $this->countries as $country_code => $country_name ) {
 										echo '
@@ -806,9 +836,22 @@ class IP2LocationCountryBlocker {
 							<tr>
 								<td>
 									<label for="frontend_skip_bots">
-										<input type="checkbox" name="frontend_skip_bots" id="frontend_skip_bots"' . ( ( $frontend_skip_bots ) ? ' checked' : '' ) . '>
-										Do not block bots and crawlers.
+										<input type="checkbox" name="frontend_skip_bots" id="frontend_skip_bots"' . ( ( $frontend_skip_bots ) ? ' checked' : '' ) . ' class="input-field">
+										Do not block the below bots and crawlers.
 									</label>
+								</td>
+							</tr>
+							<tr>
+								<td>
+									<select name="frontend_bots_list[]" id="frontend_bots_list" data-placeholder="Choose Robot..." multiple="true" class="chosen input-field">';
+
+									foreach ( $this->robots as $robot_code => $robot_name ) {
+										echo '
+											<option value="' . $robot_code . '"' . ( ( $this->is_in_array( $robot_code, $frontend_bots_list ) ) ? ' selected' : '' ) . '> ' . $robot_name . '</option>';
+									}
+
+				echo '
+									</select>
 								</td>
 							</tr>
 							<tr>
@@ -819,14 +862,14 @@ class IP2LocationCountryBlocker {
 										<legend class="screen-reader-text"><span>Error Option</span></legend>
 
 										<label>
-											<input type="radio" name="frontend_option" id="frontend_option_1" value="1"' . ( ( $frontend_option == 1 ) ? ' checked' : '' ) . '>
+											<input type="radio" name="frontend_option" id="frontend_option_1" value="1"' . ( ( $frontend_option == 1 ) ? ' checked' : '' ) . ' class="input-field">
 											Default Error 403 Page
 										</label>
 										<br />
 										<label>
-											<input type="radio" name="frontend_option" id="frontend_option_2" value="2"' . ( ( $frontend_option == 2 ) ? ' checked' : '' ) . '>
+											<input type="radio" name="frontend_option" id="frontend_option_2" value="2"' . ( ( $frontend_option == 2 ) ? ' checked' : '' ) . ' class="input-field">
 											Custom Error Page:
-											<select name="frontend_error_page" id="frontend_error_page">';
+											<select name="frontend_error_page" id="frontend_error_page" class="input-field">';
 
 											$pages = get_pages( array( 'post_status' => 'publish,private' ) );
 
@@ -840,9 +883,9 @@ class IP2LocationCountryBlocker {
 										</label>
 										<br />
 										<label>
-											<input type="radio" name="frontend_option" id="frontend_option_3" value="3"' . ( ( $frontend_option == 3 ) ? ' checked' : '' ) . '>
+											<input type="radio" name="frontend_option" id="frontend_option_3" value="3"' . ( ( $frontend_option == 3 ) ? ' checked' : '' ) . ' class="input-field" />
 											URL:
-											<input type="text" name="frontend_redirect_url" id="frontend_redirect_url" value="' . $frontend_redirect_url . '" class="regular-text code" />
+											<input type="text" name="frontend_redirect_url" id="frontend_redirect_url" value="' . $frontend_redirect_url . '" class="regular-text code input-field" />
 										</label>
 									</fieldset>
 								</td>
@@ -854,6 +897,7 @@ class IP2LocationCountryBlocker {
 									<fieldset>
 										<legend class="screen-reader-text"><span>Blacklist</span></legend>
 										<input type="text" name="frontend_ip_blacklist" id="frontend_ip_blacklist" value="' . $frontend_ip_blacklist . '" class="regular-text ip-address-list" />
+										<p class="description">Use asterisk (*) for wildcard matching. E.g.: 8.8.8.* will match IP from 8.8.8.0 to 8.8.8.255.</p>
 									</fieldset>
 								</td>
 							</tr>
@@ -865,13 +909,14 @@ class IP2LocationCountryBlocker {
 									<fieldset>
 										<legend class="screen-reader-text"><span>Blacklist</span></legend>
 										<input type="text" name="frontend_ip_whitelist" id="frontend_ip_whitelist" value="' . $frontend_ip_whitelist . '" class="regular-text ip-address-list" />
+										<p class="description">Use asterisk (*) for wildcard matching. E.g.: 8.8.8.* will match IP from 8.8.8.0 to 8.8.8.255.</p>
 									</fieldset>
 								</td>
 							</tr>
 							<tr>
 								<td>
 									<label for="enable_frontend_logged_user_whitelist">
-										<input type="checkbox" name="enable_frontend_logged_user_whitelist" id="enable_frontend_logged_user_whitelist"' . ( ( $enable_frontend_logged_user_whitelist ) ? ' checked' : '' ) . '>
+										<input type="checkbox" name="enable_frontend_logged_user_whitelist" id="enable_frontend_logged_user_whitelist"' . ( ( $enable_frontend_logged_user_whitelist ) ? ' checked' : '' ) . ' class="input-field">
 										Skip blocking for logged in users.
 									</label>
 								</td>
@@ -914,7 +959,7 @@ class IP2LocationCountryBlocker {
 				return;
 			}
 
-			if ( get_option( 'ip2location_country_blocker_backend_skip_bots' ) && $this->is_bot() ) {
+			if ( get_option( 'ip2location_country_blocker_backend_skip_bots' ) && $this->is_bot( 'backend' ) ) {
 				return;
 			}
 
@@ -962,7 +1007,7 @@ class IP2LocationCountryBlocker {
 				}
 			}
 
-			if ( get_option( 'ip2location_country_blocker_front_skip_bots' ) && $this->is_bot() ) {
+			if ( get_option( 'ip2location_country_blocker_frontend_skip_bots' ) && $this->is_bot( 'frontend' ) ) {
 				return;
 			}
 
@@ -1253,8 +1298,20 @@ class IP2LocationCountryBlocker {
 		return $_SERVER['REMOTE_ADDR'];
 	}
 
-	private function is_bot() {
-		return preg_match( '/baidu|bingbot|facebookexternalhit|googlebot|-google|ia_archiver|msnbot|naverbot|pingdom|seznambot|slurp|teoma|twitter|yandex|yeti/i', $this->get_user_agent() );
+	private function is_bot( $interface = 'frontend' ) {
+		$is_bot = preg_match( '/baidu|bingbot|facebookexternalhit|googlebot|-google|ia_archiver|msnbot|naverbot|pingdom|seznambot|slurp|teoma|twitter|yandex|yeti/i', $this->get_user_agent() );
+
+		$list = get_option( 'ip2location_country_blocker_' . ( ( $interface == 'frontend' ) ? 'frontend' : 'backend' ) . '_bots_list' );
+
+		if ( is_array( $list ) ) {
+			foreach ( $list as $bot ) {
+				if ( preg_match('/' . $bot . '/i', $this->get_user_agent() ) ) {
+					return true;
+				}
+			}
+		}
+
+		return $is_bot;
 	}
 
 	private function get_user_agent() {
@@ -1416,6 +1473,10 @@ class IP2LocationCountryBlocker {
 		if ( count( $rows ) > 0 ) {
 			foreach ( $rows as $row ) {
 				if ( $row == $ip ) {
+					return true;
+				}
+
+				if ( preg_match( '/^' . str_replace( array( '.', '*' ), array( '\\.', '.+' ), $row ) . '$/', $ip ) ) {
 					return true;
 				}
 			}

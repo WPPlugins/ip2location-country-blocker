@@ -1,11 +1,5 @@
 jQuery(document).ready(function($){
-	refresh_frontend_settings();
-	refresh_backend_settings();
-	refresh_settings();
-
-	$('.chosen').chosen();
-	
-	var regex = /^((?!0)(?!.*\.$)((1?\d?\d|25[0-5]|2[0-4]\d)(\.|$)){4})|(([0-9a-f]|:){1,4}(:([0-9a-f]{0,4})*){1,7})$/;
+	var regex = /^((?!0)(?!.*\.$)((1?\d?\d|25[0-5]|2[0-4]\d|\*)(\.|$)){4})|(([0-9a-f]|:){1,4}(:([0-9a-f]{0,4})*){1,7})$/;
 
 	$('#frontend_ip_blacklist').tagsInput({
 		defaultText: '',
@@ -54,6 +48,12 @@ jQuery(document).ready(function($){
 			}
 		}
 	});
+
+	refresh_frontend_settings();
+	refresh_backend_settings();
+	refresh_settings();
+
+	$('.chosen').chosen();
 
 	$('#enable_frontend,input[name=frontend_option]').on('change', function(){
 		refresh_frontend_settings();
@@ -132,21 +132,21 @@ jQuery(document).ready(function($){
 			return;
 
 		if($('#enable_frontend').is(':checked')){
-			$('input[type=text],input[type=radio],select,#enable_frontend_logged_user_whitelist').prop('disabled', false);
+			$('.input-field,.tagsinput input').prop('disabled', false);
 
-			$('#frontend_error_page').prop('disabled', true);
-			$('#frontend_redirect_url').prop('disabled', true);
-
-			if($('input[name=frontend_option]:checked').val() == '2'){
-				$('#frontend_error_page').prop('disabled', false);
+			if($('input[name=frontend_option]:checked').val() != '2'){
+				$('#frontend_error_page').prop('disabled', true);
 			}
 
-			if($('input[name=frontend_option]:checked').val() == '3'){
-				$('#frontend_redirect_url').prop('disabled', false);
+			if($('input[name=frontend_option]:checked').val() != '3'){
+				$('#frontend_redirect_url').prop('disabled', true);
 			}
+
+			toogleTagsInput(true);
 		}
 		else{
-			$('input[type=text],input[type=radio],select,#enable_frontend_logged_user_whitelist').prop('disabled', true);
+			$('.input-field').prop('disabled', true);
+			toogleTagsInput(false);
 		}
 
 		$('.chosen').trigger('chosen:updated');
@@ -157,21 +157,21 @@ jQuery(document).ready(function($){
 			return;
 
 		if($('#enable_backend').is(':checked')){
-			$('input[type=text],input[type=radio],select,#enable_backend_logged_user_whitelist').prop('disabled', false);
+			$('.input-field,.tagsinput input').prop('disabled', false);
 
-			$('#backend_error_page').prop('disabled', true);
-			$('#backend_redirect_url').prop('disabled', true);
-
-			if($('input[name=backend_option]:checked').val() == '2'){
-				$('#backend_error_page').prop('disabled', false);
+			if($('input[name=backend_option]:checked').val() != '2'){
+				$('#backend_error_page').prop('disabled', true);
 			}
 
-			if($('input[name=backend_option]:checked').val() == '3'){
-				$('#backend_redirect_url').prop('disabled', false);
+			if($('input[name=backend_option]:checked').val() != '3'){
+				$('#backend_redirect_url').prop('disabled', true);
 			}
+
+			toogleTagsInput(true);
 		}
 		else{
-			$('input[type=text],input[type=radio],select,#enable_backend_logged_user_whitelist').prop('disabled', true);
+			$('.input-field').prop('disabled', true);
+			toogleTagsInput(false);
 		}
 
 		$('.chosen').trigger('chosen:updated');
@@ -185,6 +185,22 @@ jQuery(document).ready(function($){
 		else{
 			$('#bin_database').hide();
 			$('#ws_access').show();
+		}
+	}
+
+	function toogleTagsInput(state){
+		if(!state){
+			$.each($('.tagsinput'), function(i, obj){
+				var $div = $('<div class="tagsinput-disabled" style="display:block;position:absolute;z-index:99999;opacity:0.1;background:#808080";top:' + $(obj).offset().top + ';left:' + $(obj).offset().left + '" />').css({
+					width: $(obj).outerWidth() + 'px',
+					height: $(obj).outerHeight() + 'px'
+				});
+
+				$(obj).parent().prepend($div);
+			});
+		}
+		else{
+			$('.tagsinput-disabled').remove();
 		}
 	}
 });
