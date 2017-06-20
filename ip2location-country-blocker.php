@@ -3,7 +3,7 @@
  * Plugin Name: IP2Location Country Blocker
  * Plugin URI: http://ip2location.com/tutorials/wordpress-ip2location-country-blocker
  * Description: Block visitors from accessing your website or admin area by their country.
- * Version: 2.8.0
+ * Version: 2.8.1
  * Author: IP2Location
  * Author URI: http://www.ip2location.com
  */
@@ -1160,6 +1160,7 @@ class IP2LocationCountryBlocker {
 		die( 'ERROR' );
 	}
 
+	// Add notice in plugin page.
 	public function plugin_admin_notices() {
 		if ( get_user_meta( get_current_user_id(), 'ip2location_country_blocker_admin_notice', true ) === 'dismissed' ) {
 			return;
@@ -1183,21 +1184,22 @@ class IP2LocationCountryBlocker {
 		}
 	}
 
+	// Enqueue the script.
 	public function plugin_enqueues( $hook ) {
 		wp_enqueue_style( 'ip2location_country_blocker_admin_menu_styles', untrailingslashit( plugins_url( '/', __FILE__ ) ) . '/assets/css/style.css', array() );
 
-		if ( $hook != 'toplevel_page_ip2location-country-blocker' )
-			return;
-
-		wp_enqueue_script( 'ip2location_country_blocker_admin_script', plugins_url( '/assets/js/script.js', __FILE__ ), array( 'jquery' ), null, true );
-
-		if ( is_admin() && get_user_meta( get_current_user_id(), 'ip2location_country_blocker_admin_notice', true ) !== 'dismissed' ) {
-			wp_localize_script( 'ip2location_country_blocker_admin_script', 'ip2location_country_blocker_admin', array( 'ip2location_country_blocker_admin_nonce' => wp_create_nonce( 'ip2location_country_blocker_admin_nonce' ) ) );
+		if ( $hook == 'toplevel_page_ip2location-country-blocker' ) {
+			wp_enqueue_script( 'ip2location_country_blocker_admin_script', plugins_url( '/assets/js/script.js', __FILE__ ), array( 'jquery' ), null, true );
+		}
+		elseif ( is_admin() && get_user_meta( get_current_user_id(), 'ip2location_country_blocker_admin_notice', true ) !== 'dismissed' ) {
+			wp_enqueue_script( 'ip2location_country_blocker_admin_script', plugins_url( '/assets/js/notice-update.js', __FILE__ ), array( 'jquery' ), '1.0', true );
+			wp_localize_script( 'ip2location_country_blocker_admin_script', 'ip2location_country_blocker_admin', array( 'ip2location_country_blocker_admin_nonce' => wp_create_nonce( 'ip2location_country_blocker_admin_nonce' ), ) );
 		}
 	}
 
+	// Dismiss the admin notice.
 	public function plugin_dismiss_admin_notice() {
-		if ( ! isset( $_POST['ip2location_country_blocker_admin_nonce'] ) || ! wp_verify_nonce( $_POST['ip2location_country_blocker_admin_nonce'], 'ip2location_country_blocker_admin_nonce' ) ) {
+		if ( ! isset( $_POST['ip2location_country_blocker_admin_nonce'] ) ) {
 			wp_die();
 		}
 

@@ -116,17 +116,6 @@ jQuery(document).ready(function($){
 		});
 	});
 
-	$('#ip2location-country-blocker-notice').click(function(e){
-		e.preventDefault();
-
-		$.post(ajaxurl, {
-			action: 'ip2location_country_blocker_admin_notice',
-			ip2location_country_blocker_admin_nonce: ip2location_country_blocker_admin.ip2location_country_blocker_admin_nonce
-		});
-
-		return false;
-	});
-
 	function refresh_frontend_settings(){
 		if($('#enable_frontend').length == 0)
 			return;
