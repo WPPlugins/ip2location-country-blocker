@@ -3,7 +3,7 @@
  * Plugin Name: IP2Location Country Blocker
  * Plugin URI: http://ip2location.com/tutorials/wordpress-ip2location-country-blocker
  * Description: Block visitors from accessing your website or admin area by their country.
- * Version: 2.8.1
+ * Version: 2.8.5
  * Author: IP2Location
  * Author URI: http://www.ip2location.com
  */
@@ -336,17 +336,30 @@ class IP2LocationCountryBlocker {
 					$backend_access[] = ( $value[2] ) ? $value[2] : 0;
 				}
 
-				$countries = array();
-				$colors = array();
-				$totals = array();
+				$frontends = array( 'countries' => array(), 'colors' => array(), 'totals' => array() );
+				$backends = array( 'countries' => array(), 'colors' => array(), 'totals' => array() );
 
 				// Prepare blocked countries.
-				$results = $wpdb->get_results( 'SELECT country_code, COUNT(*) AS total FROM ' . $wpdb->prefix . 'ip2location_country_blocker_log GROUP BY country_code ORDER BY total DESC;', OBJECT );
+				$results = $wpdb->get_results( 'SELECT side,country_code, COUNT(*) AS total FROM ' . $wpdb->prefix . 'ip2location_country_blocker_log GROUP BY country_code, side ORDER BY total DESC;', OBJECT );
 
 				foreach ( $results as $result ) {
-					$countries[] = $this->get_country_name( $result->country_code );
-					$colors[] = 'get_color()';
-					$totals[] = $result->total;
+					if ( $result->side == 1 ) {
+						$frontends['countries'][] = $this->get_country_name( $result->country_code );
+						$frontends['colors'][] = 'get_color()';
+						$frontends['totals'][] = $result->total;
+					}
+					else {
+						$backends['countries'][] = $this->get_country_name( $result->country_code );
+						$backends['colors'][] = 'get_color()';
+						$backends['totals'][] = $result->total;
+					}
+				}
+
+				// Add index to table id not exist.
+				$results = $wpdb->get_results( 'SELECT COUNT(*) AS total FROM information_schema.statistics WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = "' . $wpdb->prefix . 'ip2location_country_blocker_log" AND INDEX_NAME = "idx_ip_address"', OBJECT );
+
+				if ( $results[0]->total == 0 ) {
+					$wpdb->query( 'ALTER TABLE `' . $wpdb->prefix . 'ip2location_country_blocker_log` ADD INDEX `idx_ip_address` (`ip_address`);' );
 				}
 
 				echo '
@@ -362,7 +375,85 @@ class IP2LocationCountryBlocker {
 					</p>
 
 					<p>
-						<canvas id="pie_chart" style="width:100%;height:400px"></canvas>
+						<div style="float:left;width:400px;margin-right:30px">
+							<h3>Frontend</h3>';
+
+							if ( empty( $frontends['countries'] ) ) {
+								echo '
+								<div style="border:1px solid #E1E1E1;padding:10px;background-color:#fff">No data available yet.</div>';
+							}
+							else{
+								echo '
+								<canvas id="pie_chart_frontend" style="width:100%;height:300px"></canvas>
+
+								<h4>Top 10 IP Address Blocked</h4>
+
+								<table class="wp-list-table widefat striped">
+									<thead>
+										<tr>
+											<td>IP Address</td>
+											<td>Total</td>
+										</tr>
+									</thead>
+									<tbody>';
+
+										$results = $wpdb->get_results( 'SELECT ip_address, COUNT(*) AS total FROM ' . $wpdb->prefix . 'ip2location_country_blocker_log WHERE side = "1" GROUP BY ip_address ORDER BY total DESC LIMIT 10;', OBJECT );
+
+										foreach ( $results as $result ) {
+											echo '
+											<tr>
+												<td>' . $result->ip_address . '</td>
+												<td>' . $result->total . '</td>
+											</tr>';
+										}
+
+										echo '
+									</tbody>
+								</table>';
+							}
+
+							echo '
+						</div>
+
+						<div style="float:left;width:400px">
+							<h3>Backend</h3>';
+
+							if ( empty( $backends['countries'] ) ) {
+								echo '
+								<div style="border:1px solid #E1E1E1;padding:10px;background-color:#fff">No data available yet.</div>';
+							}
+							else {
+								echo '
+								<canvas id="pie_chart_backend" style="width:100%;height:300px"></canvas>
+
+								<h4>Top 10 IP Address Blocked</h4>
+
+									<table class="wp-list-table widefat striped">
+										<thead>
+											<tr>
+												<td>IP Address</td>
+												<td>Total</td>
+											</tr>
+										</thead>
+										<tbody>';
+
+								$results = $wpdb->get_results( 'SELECT ip_address, COUNT(*) AS total FROM ' . $wpdb->prefix . 'ip2location_country_blocker_log WHERE side = "2" GROUP BY ip_address ORDER BY total DESC LIMIT 10;', OBJECT );
+
+								foreach ( $results as $result ) {
+									echo '
+									<tr>
+										<td>' . $result->ip_address . '</td>
+										<td>' . $result->total . '</td>
+									</tr>';
+								}
+
+								echo '
+										</tbody>
+									</table>';
+							}
+
+							echo '
+						</div>
 					</p>
 
 					<div class="clear"></div>
@@ -376,6 +467,7 @@ class IP2LocationCountryBlocker {
 
 						return \'rgb(\' + r + \', \' + g + \', \' + b + \', 0.4)\';
 					}
+
 					var ctx = document.getElementById(\'line_chart\').getContext(\'2d\');
 					var line = new Chart(ctx, {
 						type: \'line\',
@@ -397,25 +489,51 @@ class IP2LocationCountryBlocker {
 								text: \'Access Blocked\'
 							}
 						}
-					});
+					});';
 
-					var ctx = document.getElementById(\'pie_chart\').getContext(\'2d\');
-					var pie = new Chart(ctx, {
-						type: \'pie\',
-						data: {
-							labels: [\'' . implode( '\', \'', $countries ) . '\'],
-							datasets: [{
-								backgroundColor: [' . implode( ', ', $colors ) . '],
-								data: [' . implode( ', ', $totals ) . ']
-							}]
-						},
-						options: {
-							title: {
-								display: true,
-								text: \'Access Blocked By Country\'
+					if ( !empty( $frontends['countries'] ) ) {
+						echo '
+						var ctx = document.getElementById(\'pie_chart_frontend\').getContext(\'2d\');
+						var pie = new Chart(ctx, {
+							type: \'pie\',
+							data: {
+								labels: [\'' . implode( '\', \'', $frontends['countries'] ) . '\'],
+								datasets: [{
+									backgroundColor: [' . implode( ', ', $frontends['colors'] ) . '],
+									data: [' . implode( ', ', $frontends['totals'] ) . ']
+								}]
+							},
+							options: {
+								title: {
+									display: true,
+									text: \'Access Blocked By Country\'
+								}
 							}
-						}
-					});
+						});';
+					}
+
+					if ( !empty( $backends['countries'] ) ) {
+						echo '
+						var ctx = document.getElementById(\'pie_chart_backend\').getContext(\'2d\');
+						var pie = new Chart(ctx, {
+							type: \'pie\',
+							data: {
+								labels: [\'' . implode( '\', \'', $backends['countries'] ) . '\'],
+								datasets: [{
+									backgroundColor: [' . implode( ', ', $backends['colors'] ) . '],
+									data: [' . implode( ', ', $backends['totals'] ) . ']
+								}]
+							},
+							options: {
+								title: {
+									display: true,
+									text: \'Access Blocked By Country\'
+								}
+							}
+						});';
+					}
+
+					echo '
 				});
 				</script>';
 				break;
@@ -576,7 +694,7 @@ class IP2LocationCountryBlocker {
 									<select name="email_notification">
 										<option value="none"> None</option>';
 
-										$users = get_users( 'search=*' );
+										$users = get_users( array( 'role' => 'administrator' ) );
 
 										foreach ( $users as $user ) {
 											echo '
@@ -1072,7 +1190,8 @@ class IP2LocationCountryBlocker {
 			PRIMARY KEY (`log_id`),
 			INDEX `idx_country_code` (`country_code`),
 			INDEX `idx_side` (`side`),
-			INDEX `idx_date_created` (`date_created`)
+			INDEX `idx_date_created` (`date_created`),
+			INDEX `idx_ip_address` (`ip_address`)
 		) COLLATE=\'utf8_bin\'' );
 
 		// Get BIN database
