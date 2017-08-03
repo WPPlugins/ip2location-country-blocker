@@ -5,7 +5,7 @@ Donate link: http://www.ip2location.com
 Tags: ip2location, country blocker, geolocation, targeted content, ip address, block country, 403, ipv4, ipv6
 Requires at least: 2.0
 Tested up to: 4.8
-Stable tag: 2.8.5
+Stable tag: 2.8.6
 
 Blocks unwanted visitors from accessing your frontend (blog pages) or backend (admin area) based on country.
 
@@ -142,6 +142,8 @@ Send us email at support@ip2location.com
 * 2.8.3 Fixed charts alignment issues when viewing with smaller screen.
 * 2.8.4 Fixed warnings message when there is no data in statistic charts.
 * 2.8.5 Only adminstrators will be listed in notification email list.
+* 2.8.6 Added Serbia in the country list.
+* 2.8.7 Minor update.
 
 == Installation ==
 
