@@ -3,7 +3,7 @@
  * Plugin Name: IP2Location Country Blocker
  * Plugin URI: http://ip2location.com/tutorials/wordpress-ip2location-country-blocker
  * Description: Block visitors from accessing your website or admin area by their country.
- * Version: 2.10.4
+ * Version: 2.11.0
  * Author: IP2Location
  * Author URI: http://www.ip2location.com.
  */
@@ -640,12 +640,20 @@ class IP2LocationCountryBlocker
 				$px_api_key = (isset($_POST['px_api_key'])) ? $_POST['px_api_key'] : get_option('ip2location_country_blocker_px_api_key');
 				$email_notification = (isset($_POST['email_notification'])) ? $_POST['email_notification'] : get_option('ip2location_country_blocker_email_notification');
 				$enable_log = (isset($_POST['submit']) && isset($_POST['enable_log'])) ? 1 : (((isset($_POST['submit']) && !isset($_POST['enable_log']))) ? 0 : get_option('ip2location_country_blocker_log_enabled'));
+				$enable_debug_log = (isset($_POST['submit']) && isset($_POST['enable_debug_log'])) ? 1 : (((isset($_POST['submit']) && !isset($_POST['enable_debug_log']))) ? 0 : get_option('ip2location_country_blocker_debug_log_enabled'));
 
 				if (isset($_POST['lookup_mode'])) {
 					update_option('ip2location_country_blocker_lookup_mode', $lookup_mode);
 					update_option('ip2location_country_blocker_px_lookup_mode', $px_lookup_mode);
 					update_option('ip2location_country_blocker_email_notification', $email_notification);
 					update_option('ip2location_country_blocker_log_enabled', $enable_log);
+					update_option('ip2location_country_blocker_debug_log_enabled', $enable_debug_log);
+
+					if ($enable_debug_log) {
+						$this->write_debug_log('Debug log enabled.');
+					} else {
+						$this->write_debug_log('Debug log disabled.');
+					}
 
 					$settings_status .= '
 					<div id="message" class="updated">
@@ -797,6 +805,16 @@ class IP2LocationCountryBlocker
 										<p class="description">
 											No statistic will be collected and displayed if this option is disabled.
 										</p>
+									</label>
+								</td>
+							</tr>
+							<tr>
+								<th scope="row">
+									<label for="enable_debug_log">Debugging Logs</label>
+								</th>
+								<td>
+									<label for="enable_debug_log">
+										<input type="checkbox" name="enable_debug_log" id="enable_debug_log" value="1"' . (($enable_debug_log == 1) ? ' checked' : '') . ' /> Enable Debug Message Logging
 									</label>
 								</td>
 							</tr>
@@ -1233,25 +1251,28 @@ class IP2LocationCountryBlocker
 		header('Cache-Control: max-age=0, no-cache, no-store, must-revalidate');
 		header('Pragma: no-cache');
 
+		$this->write_debug_log('Visitor [' . $this->get_ip() . '] accessed ' . basename(home_url(add_query_arg(null, null))) . '.');
+
 		if (is_admin()) {
+			$this->write_debug_log('Aborted. User is administrator.');
 			unset($_SESSION['ip2location_country_blocker_secret_code']);
+			return;
 		}
 
 		// Backend
 		if ($this->is_backend_page()) {
 			if (!get_option('ip2location_country_blocker_backend_enabled')) {
+				$this->write_debug_log('Aborted. Backend blocking is not enabled.');
 				return;
 			}
 
 			if ($this->is_in_list($this->get_ip(), 'backend_ip_whitelist')) {
-				return;
-			}
-
-			if (is_admin()) {
+				$this->write_debug_log('Aborted. IP [' . $this->get_ip() . '] is in whitelist.');
 				return;
 			}
 
 			if (get_option('ip2location_country_blocker_backend_skip_bots') && $this->is_bot('backend')) {
+				$this->write_debug_log('Aborted. Visitor is a web crawler.');
 				return;
 			}
 
@@ -1263,22 +1284,26 @@ class IP2LocationCountryBlocker
 
 			// Stop validation if bypass code is provided.
 			if ($bypass_code == $secret_code) {
+				$this->write_debug_log('Aborted. Bypass code found.');
 				return;
 			}
 
 			$result = $this->get_location($this->get_ip());
 
 			if ($this->is_in_list($this->get_ip(), 'backend_ip_blacklist')) {
+				$this->write_debug_log('IP [' . $this->get_ip() . '] is in blacklist.');
 				$this->block_backend($result['country_code'], $result['country_name']);
 			}
 
 			$banlist = get_option('ip2location_country_blocker_backend_banlist');
 
 			if (is_array($banlist) && $this->check_list($result['country_code'], $banlist, get_option('ip2location_country_blocker_backend_block_mode'))) {
+				$this->write_debug_log('Country [' . $result['country_code'] . '] is in block list.');
 				$this->block_backend($result['country_code'], $result['country_name']);
 			}
 
 			if (get_option('ip2location_country_blocker_backend_block_proxy') && $result['is_proxy']) {
+				$this->write_debug_log('IP [' . $this->get_ip() . '] is a proxy server.');
 				$this->block_backend($result['country_code'], $result['country_name']);
 			}
 		}
@@ -1286,40 +1311,43 @@ class IP2LocationCountryBlocker
 		// Frontend
 		else {
 			if (!get_option('ip2location_country_blocker_frontend_enabled')) {
-				return;
-			}
-
-			if (is_admin()) {
+				$this->write_debug_log('Aborted. Frontend blocking is not enabled.');
 				return;
 			}
 
 			if ($this->is_in_list($this->get_ip(), 'frontend_ip_whitelist')) {
+				$this->write_debug_log('Aborted. IP [' . $this->get_ip() . '] is in whitelist.');
 				return;
 			}
 
 			if (is_user_logged_in()) {
 				if (get_option('ip2location_country_blocker_frontend_whitelist_logged_user') == false || get_option('ip2location_country_blocker_frontend_whitelist_logged_user') == 1) {
+					$this->write_debug_log('Aborted. User is logged in.');
 					return;
 				}
 			}
 
 			if (get_option('ip2location_country_blocker_frontend_skip_bots') && $this->is_bot('frontend')) {
+				$this->write_debug_log('Aborted. Backend blocking is not enabled.');
 				return;
 			}
 
 			$result = $this->get_location($this->get_ip());
 
 			if ($this->is_in_list($this->get_ip(), 'frontend_ip_blacklist')) {
+				$this->write_debug_log('IP [' . $this->get_ip() . '] is in blacklist.');
 				$this->block_frontend($result['country_code'], $result['country_name']);
 			}
 
 			$banlist = get_option('ip2location_country_blocker_frontend_banlist');
 
 			if (is_array($banlist) && $this->check_list($result['country_code'], $banlist, get_option('ip2location_country_blocker_frontend_block_mode'))) {
+				$this->write_debug_log('Country [' . $result['country_code'] . '] is in block list.');
 				$this->block_frontend($result['country_code'], $result['country_name']);
 			}
 
 			if (get_option('ip2location_country_blocker_frontend_block_proxy') && $result['is_proxy']) {
+				$this->write_debug_log('IP [' . $this->get_ip() . '] is a proxy server.');
 				$this->block_frontend($result['country_code'], $result['country_name']);
 			}
 		}
@@ -1359,6 +1387,7 @@ class IP2LocationCountryBlocker
 		update_option('ip2location_country_blocker_email_notification', 'none');
 		update_option('ip2location_country_blocker_bypass_code', '');
 		update_option('ip2location_country_blocker_log_enabled', 1);
+		update_option('ip2location_country_blocker_debug_log_enabled', 0);
 		update_option('ip2location_country_blocker_frontend_ip_blacklist', '');
 		update_option('ip2location_country_blocker_frontend_ip_whitelist', '');
 		update_option('ip2location_country_blocker_backend_ip_blacklist', '');
@@ -1528,6 +1557,15 @@ class IP2LocationCountryBlocker
 		echo "-->\n";
 	}
 
+	public function write_debug_log($message)
+	{
+		if (!get_option('ip2location_country_blocker_debug_log_enabled')) {
+			return;
+		}
+
+		file_put_contents(IP2LOCATION_COUNTRY_BLOCKER_ROOT . 'debug.log', gmdate('Y-m-d H:i:s') . "\t" . $message . "\n", FILE_APPEND);
+	}
+
 	private function is_backend_page()
 	{
 		if (preg_match('/wp-admin/', $_SERVER['SCRIPT_NAME'])) {
@@ -1542,6 +1580,8 @@ class IP2LocationCountryBlocker
 		global $wpdb;
 
 		if (get_option('ip2location_country_blocker_log_enabled')) {
+			$this->write_debug_log('Writing visitor log.');
+
 			$wpdb->query('INSERT INTO ' . $wpdb->prefix . 'ip2location_country_blocker_log (ip_address, country_code, side, page, date_created) VALUES ("' . $this->get_ip() . '", "' . $country_code . '", 2, "' . basename(home_url(add_query_arg(null, null))) . '", "' . date('Y-m-d H:i:s') . '")');
 		}
 
@@ -1570,6 +1610,8 @@ class IP2LocationCountryBlocker
 			$message[] = 'Regards,';
 			$message[] = 'IP2Location Country Blocker';
 			$message[] = 'www.ip2location.com';
+
+			$this->write_debug_log('Send notification email.');
 
 			wp_mail(get_option('ip2location_country_blocker_email_notification'), 'IP2Location Country Blocker Alert', implode("\n", $message));
 		}
@@ -1752,8 +1794,13 @@ class IP2LocationCountryBlocker
 
 	private function get_location($ip, $use_cache = false)
 	{
+		$this->write_debug_log('Visitor IP: ' . $ip);
+
 		// Read result from session to prevent duplicate lookup.
 		if (isset($_SESSION[$ip . '_country_code']) && !empty($_SESSION[$ip . '_country_code']) && isset($_SESSION[$ip . '_is_proxy']) && $use_cache) {
+			$this->write_debug_log('Country Code: ' . $_SESSION[$ip . '_country_code'] . ' (Session)');
+			$this->write_debug_log('Country Name: ' . $_SESSION[$ip . '_country_name'] . ' (Session)');
+
 			return [
 				'country_code' => $_SESSION[$ip . '_country_code'],
 				'country_name' => $_SESSION[$ip . '_country_name'],
@@ -1774,6 +1821,8 @@ class IP2LocationCountryBlocker
 					include_once ABSPATH . WPINC . '/class-http.php';
 				}
 
+				$this->write_debug_log('Lookup by Web service.');
+
 				$request = new WP_Http();
 				$response = $request->request('http://api.ip2location.com/?' . http_build_query([
 					'key' => get_option('ip2location_country_blocker_api_key'),
@@ -1781,12 +1830,16 @@ class IP2LocationCountryBlocker
 				]), ['timeout' => 3]);
 
 				if ((isset($response->errors)) || (!(in_array('200', $response['response'])))) {
+					$this->write_debug_log('Web service connection error.');
 					return $result;
 				}
 
 				// Store result into session for later use.
 				$_SESSION[$ip . '_country_code'] = $response['body'];
 				$_SESSION[$ip . '_country_name'] = $this->get_country_name($response['body']);
+
+				$this->write_debug_log('Country Code: ' . $_SESSION[$ip . '_country_code']);
+				$this->write_debug_log('Country Name: ' . $_SESSION[$ip . '_country_name']);
 
 				$result = [
 					'country_code' => $_SESSION[$ip . '_country_code'],
@@ -1806,6 +1859,8 @@ class IP2LocationCountryBlocker
 					require_once IP2LOCATION_COUNTRY_BLOCKER_ROOT . 'class.IP2Location.php';
 				}
 
+				$this->write_debug_log('Lookup by BIN database.');
+
 				// Create IP2Location object.
 				$db = new \IP2Location\Database(IP2LOCATION_COUNTRY_BLOCKER_ROOT . get_option('ip2location_country_blocker_database'), \IP2Location\Database::FILE_IO);
 
@@ -1815,6 +1870,9 @@ class IP2LocationCountryBlocker
 				// Store result into session for later use.
 				$_SESSION[$ip . '_country_code'] = $response['countryCode'];
 				$_SESSION[$ip . '_country_name'] = $response['countryName'];
+
+				$this->write_debug_log('Country Code: ' . $_SESSION[$ip . '_country_code']);
+				$this->write_debug_log('Country Name: ' . $_SESSION[$ip . '_country_name']);
 
 				$result = [
 					'country_code' => $_SESSION[$ip . '_country_code'],
@@ -1836,6 +1894,8 @@ class IP2LocationCountryBlocker
 						require_once IP2LOCATION_COUNTRY_BLOCKER_ROOT . 'class.IP2Proxy.php';
 					}
 
+					$this->write_debug_log('Lookup by PX BIN database.');
+
 					// Create IP2Proxy object.
 					$db = new \IP2Proxy\Database(IP2LOCATION_COUNTRY_BLOCKER_ROOT . get_option('ip2location_country_blocker_px_database'), \IP2Proxy\Database::FILE_IO);
 
@@ -1844,6 +1904,8 @@ class IP2LocationCountryBlocker
 
 					// Store result into session for later use.
 					$_SESSION[$ip . '_is_proxy'] = $response['isProxy'];
+
+					$this->write_debug_log('Is Proxy: ' . $response['isProxy']);
 
 					$result['is_proxy'] = $_SESSION[$ip . '_is_proxy'];
 				break;
@@ -1854,6 +1916,8 @@ class IP2LocationCountryBlocker
 						include_once ABSPATH . WPINC . '/class-http.php';
 					}
 
+					$this->write_debug_log('Lookup by Web service.');
+
 					$request = new WP_Http();
 					$response = $request->request('http://api.ip2proxy.com/?' . http_build_query([
 						'key' => get_option('ip2location_country_blocker_px_api_key'),
@@ -1861,6 +1925,7 @@ class IP2LocationCountryBlocker
 					]), ['timeout' => 3]);
 
 					if ((isset($response->errors)) || (!(in_array('200', $response['response'])))) {
+						$this->write_debug_log('Web service connection error.');
 						return $result;
 					}
 
@@ -1870,6 +1935,8 @@ class IP2LocationCountryBlocker
 					$_SESSION[$ip . '_is_proxy'] = ($data->isProxy == 'YES') ? 1 : 0;
 
 					$result['is_proxy'] = $_SESSION[$ip . '_is_proxy'];
+
+					$this->write_debug_log('Is Proxy: ' . $result['is_proxy']);
 				break;
 			}
 		}
