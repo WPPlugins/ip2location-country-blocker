@@ -5,7 +5,7 @@ Donate link: https://www.ip2location.com
 Tags: ip2location, block country, block proxy, redirection, ip address, 403, ipv4, ipv6, detect proxy, ip2proxy
 Requires at least: 2.0
 Tested up to: 4.9
-Stable tag: 2.11.1
+Stable tag: 2.11.2
 
 Blocks unwanted visitors from accessing your frontend (blog pages) or backend (admin area) by countries or proxy servers.
 
@@ -84,6 +84,7 @@ Send us email at support@ip2location.com
 
 == Changelog ==
 
+* 2.11.2 Removed Facebook from bot list.
 * 2.11.1 Fixed charts display error.
 * 2.11.0 Added debug log.
 * 2.10.4 Fixed custom blocking not working.
