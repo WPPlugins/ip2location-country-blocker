@@ -3,7 +3,7 @@
  * Plugin Name: IP2Location Country Blocker
  * Plugin URI: http://ip2location.com/tutorials/wordpress-ip2location-country-blocker
  * Description: Block visitors from accessing your website or admin area by their country.
- * Version: 2.11.3
+ * Version: 2.12.0
  * Author: IP2Location
  * Author URI: http://www.ip2location.com.
  */
@@ -338,6 +338,10 @@ class IP2LocationCountryBlocker
 			case 'statistic':
 				global $wpdb;
 
+				if (isset($_POST['purge'])) {
+					$wpdb->query('TRUNCATE TABLE ' . $wpdb->prefix . 'ip2location_country_blocker_log');
+				}
+
 				// Remove logs older than 30 days.
 				$wpdb->query('DELETE FROM ' . $wpdb->prefix . 'ip2location_country_blocker_log WHERE date_created <="' . date('Y-m-d H:i:s', strtotime('-30 days')) . '"');
 
@@ -484,6 +488,13 @@ class IP2LocationCountryBlocker
 					</p>
 
 					<div class="clear"></div>
+
+					<p>
+						<form id="form-purge" method="post">
+							<input type="hidden" name="purge" value="true">
+							<input type="submit" name="submit" id="btn-purge" class="button button-primary" value="Purge All Logs" />
+						</form>
+					</p>
 				</div>
 				<script>
 				jQuery(document).ready(function($){

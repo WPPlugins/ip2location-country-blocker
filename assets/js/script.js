@@ -118,6 +118,12 @@ jQuery(document).ready(function($){
 		});
 	});
 
+	$('#btn-purge').on('click', function(e) {
+		if (!confirm('WARNING: All data will be permanently deleted from the storage. Are you sure you want to proceed with the deletion?')) {
+			e.preventDefault();
+		}
+	});
+
 	function refresh_frontend_settings(){
 		if($('#enable_frontend').length == 0)
 			return;
