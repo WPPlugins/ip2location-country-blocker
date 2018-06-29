@@ -3,7 +3,7 @@
  * Plugin Name: IP2Location Country Blocker
  * Plugin URI: http://ip2location.com/tutorials/wordpress-ip2location-country-blocker
  * Description: Block visitors from accessing your website or admin area by their country.
- * Version: 2.12.0
+ * Version: 2.13.0
  * Author: IP2Location
  * Author URI: http://www.ip2location.com.
  */
@@ -650,6 +650,7 @@ class IP2LocationCountryBlocker
 				$api_key = (isset($_POST['api_key'])) ? $_POST['api_key'] : get_option('ip2location_country_blocker_api_key');
 				$px_api_key = (isset($_POST['px_api_key'])) ? $_POST['px_api_key'] : get_option('ip2location_country_blocker_px_api_key');
 				$email_notification = (isset($_POST['email_notification'])) ? $_POST['email_notification'] : get_option('ip2location_country_blocker_email_notification');
+				$detect_forwarder_ip = (isset($_POST['submit']) && isset($_POST['detect_forwarder_ip'])) ? 1 : (((isset($_POST['submit']) && !isset($_POST['detect_forwarder_ip']))) ? 0 : get_option('ip2location_country_blocker_detect_forwarder_ip'));
 				$enable_log = (isset($_POST['submit']) && isset($_POST['enable_log'])) ? 1 : (((isset($_POST['submit']) && !isset($_POST['enable_log']))) ? 0 : get_option('ip2location_country_blocker_log_enabled'));
 				$enable_debug_log = (isset($_POST['submit']) && isset($_POST['enable_debug_log'])) ? 1 : (((isset($_POST['submit']) && !isset($_POST['enable_debug_log']))) ? 0 : get_option('ip2location_country_blocker_debug_log_enabled'));
 
@@ -657,6 +658,7 @@ class IP2LocationCountryBlocker
 					update_option('ip2location_country_blocker_lookup_mode', $lookup_mode);
 					update_option('ip2location_country_blocker_px_lookup_mode', $px_lookup_mode);
 					update_option('ip2location_country_blocker_email_notification', $email_notification);
+					update_option('ip2location_country_blocker_detect_forwarder_ip', $detect_forwarder_ip);
 					update_option('ip2location_country_blocker_log_enabled', $enable_log);
 					update_option('ip2location_country_blocker_debug_log_enabled', $enable_debug_log);
 
@@ -804,6 +806,19 @@ class IP2LocationCountryBlocker
 
 										echo '
 									</select>
+								</td>
+							</tr>
+							<tr>
+								<th scope="row">
+									<label for="detect_forwarder_ip">Detect Forwarder IP</label>
+								</th>
+								<td>
+									<label for="detect_forwarder_ip">
+										<input type="checkbox" name="detect_forwarder_ip" id="detect_forwarder_ip" value="1"' . (($detect_forwarder_ip == 1) ? ' checked' : '') . ' /> Enable
+										<p class="description">
+											Enable this option if visitor IP detected is incorrect.
+										</p>
+									</label>
 								</td>
 							</tr>
 							<tr>
@@ -1664,20 +1679,22 @@ class IP2LocationCountryBlocker
 			$_SERVER['REMOTE_ADDR'] = '80.239.243.251';
 		}
 
-		// If website is hosted behind CloudFlare protection.
-		if (isset($_SERVER['HTTP_CF_CONNECTING_IP']) && filter_var($_SERVER['HTTP_CF_CONNECTING_IP'], FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)) {
-			return $_SERVER['HTTP_CF_CONNECTING_IP'];
-		}
+		if (get_option('ip2location_country_blocker_detect_forwarder_ip') == '1') {
+			// If website is hosted behind CloudFlare protection.
+			if (isset($_SERVER['HTTP_CF_CONNECTING_IP']) && filter_var($_SERVER['HTTP_CF_CONNECTING_IP'], FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)) {
+				return $_SERVER['HTTP_CF_CONNECTING_IP'];
+			}
 
-		if (isset($_SERVER['X-Real-IP']) && filter_var($_SERVER['X-Real-IP'], FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)) {
-			return $_SERVER['X-Real-IP'];
-		}
+			if (isset($_SERVER['X-Real-IP']) && filter_var($_SERVER['X-Real-IP'], FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)) {
+				return $_SERVER['X-Real-IP'];
+			}
 
-		if (isset($_SERVER['HTTP_X_FORWARDED_FOR'])) {
-			$ip = trim(current(explode(',', $_SERVER['HTTP_X_FORWARDED_FOR'])));
+			if (isset($_SERVER['HTTP_X_FORWARDED_FOR'])) {
+				$ip = trim(current(explode(',', $_SERVER['HTTP_X_FORWARDED_FOR'])));
 
-			if (filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)) {
-				return $ip;
+				if (filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)) {
+					return $ip;
+				}
 			}
 		}
 
