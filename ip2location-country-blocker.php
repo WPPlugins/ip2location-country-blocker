@@ -3,7 +3,7 @@
  * Plugin Name: IP2Location Country Blocker
  * Plugin URI: http://ip2location.com/tutorials/wordpress-ip2location-country-blocker
  * Description: Block visitors from accessing your website or admin area by their country.
- * Version: 2.13.0
+ * Version: 2.13.1
  * Author: IP2Location
  * Author URI: http://www.ip2location.com.
  */
@@ -1282,6 +1282,7 @@ class IP2LocationCountryBlocker
 		if (is_admin()) {
 			$this->write_debug_log('Aborted. User is administrator.');
 			unset($_SESSION['ip2location_country_blocker_secret_code']);
+
 			return;
 		}
 
@@ -1293,16 +1294,19 @@ class IP2LocationCountryBlocker
 		if ($this->is_backend_page()) {
 			if (!get_option('ip2location_country_blocker_backend_enabled')) {
 				$this->write_debug_log('Aborted. Backend blocking is not enabled.');
+
 				return;
 			}
 
 			if ($this->is_in_list($this->get_ip(), 'backend_ip_whitelist')) {
 				$this->write_debug_log('Aborted. IP [' . $this->get_ip() . '] is in whitelist.');
+
 				return;
 			}
 
 			if (get_option('ip2location_country_blocker_backend_skip_bots') && $this->is_bot('backend')) {
 				$this->write_debug_log('Aborted. Visitor is a web crawler.');
+
 				return;
 			}
 
@@ -1315,6 +1319,7 @@ class IP2LocationCountryBlocker
 			// Stop validation if bypass code is provided.
 			if ($bypass_code == $secret_code) {
 				$this->write_debug_log('Aborted. Bypass code found.');
+
 				return;
 			}
 
@@ -1342,23 +1347,27 @@ class IP2LocationCountryBlocker
 		else {
 			if (!get_option('ip2location_country_blocker_frontend_enabled')) {
 				$this->write_debug_log('Aborted. Frontend blocking is not enabled.');
+
 				return;
 			}
 
 			if ($this->is_in_list($this->get_ip(), 'frontend_ip_whitelist')) {
 				$this->write_debug_log('Aborted. IP [' . $this->get_ip() . '] is in whitelist.');
+
 				return;
 			}
 
 			if (is_user_logged_in()) {
 				if (get_option('ip2location_country_blocker_frontend_whitelist_logged_user') == false || get_option('ip2location_country_blocker_frontend_whitelist_logged_user') == 1) {
 					$this->write_debug_log('Aborted. User is logged in.');
+
 					return;
 				}
 			}
 
 			if (get_option('ip2location_country_blocker_frontend_skip_bots') && $this->is_bot('frontend')) {
 				$this->write_debug_log('Aborted. Backend blocking is not enabled.');
+
 				return;
 			}
 
@@ -1748,6 +1757,15 @@ class IP2LocationCountryBlocker
 			return;
 		}
 
+		// Use session to prevent further redirection.
+		if (isset($_SESSION['ip2location_redirected'])) {
+			unset($_SESSION['ip2location_redirected']);
+
+			return;
+		}
+
+		$_SESSION['ip2location_redirected'] = 1;
+
 		header('HTTP/1.1 301 Moved Permanently');
 		header('Location: ' . $url);
 		die;
@@ -1863,6 +1881,7 @@ class IP2LocationCountryBlocker
 
 				if ((isset($response->errors)) || (!(in_array('200', $response['response'])))) {
 					$this->write_debug_log('Web service connection error.');
+
 					return $result;
 				}
 
@@ -1919,7 +1938,7 @@ class IP2LocationCountryBlocker
 				case 'px_bin':
 					// Make sure IP2Proxy database is exist.
 					if (!is_file(IP2LOCATION_COUNTRY_BLOCKER_ROOT . get_option('ip2location_country_blocker_px_database'))) {
-						return;
+						return $result;
 					}
 
 					if (!class_exists('IP2Proxy\\Database')) {
@@ -1958,6 +1977,7 @@ class IP2LocationCountryBlocker
 
 					if ((isset($response->errors)) || (!(in_array('200', $response['response'])))) {
 						$this->write_debug_log('Web service connection error.');
+
 						return $result;
 					}
 

@@ -84,6 +84,7 @@ Send us email at support@ip2location.com
 
 == Changelog ==
 
+* 2.13.1 Minor bug fixed.
 * 2.13.0 Added option to enable/disable forwarder IP.
 * 2.12.0 Added option to purge all logs.
 * 2.11.3 Ignored Facebook crawler.
