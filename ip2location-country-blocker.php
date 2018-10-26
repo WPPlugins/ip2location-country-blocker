@@ -3,7 +3,7 @@
  * Plugin Name: IP2Location Country Blocker
  * Plugin URI: http://ip2location.com/tutorials/wordpress-ip2location-country-blocker
  * Description: Block visitors from accessing your website or admin area by their country.
- * Version: 2.13.2
+ * Version: 2.14.0
  * Author: IP2Location
  * Author URI: http://www.ip2location.com.
  */
@@ -28,6 +28,17 @@ class IP2LocationCountryBlocker
 	protected $global_status = '';
 
 	private $countries = ['AF' => 'Afghanistan', 'AL' => 'Albania', 'DZ' => 'Algeria', 'AS' => 'American Samoa', 'AD' => 'Andorra', 'AO' => 'Angola', 'AI' => 'Anguilla', 'AQ' => 'Antarctica', 'AG' => 'Antigua and Barbuda', 'AR' => 'Argentina', 'AM' => 'Armenia', 'AW' => 'Aruba', 'AU' => 'Australia', 'AT' => 'Austria', 'AZ' => 'Azerbaijan', 'BS' => 'Bahamas', 'BH' => 'Bahrain', 'BD' => 'Bangladesh', 'BB' => 'Barbados', 'BY' => 'Belarus', 'BE' => 'Belgium', 'BZ' => 'Belize', 'BJ' => 'Benin', 'BM' => 'Bermuda', 'BT' => 'Bhutan', 'BO' => 'Bolivia', 'BA' => 'Bosnia and Herzegovina', 'BW' => 'Botswana', 'BV' => 'Bouvet Island', 'BR' => 'Brazil', 'IO' => 'British Indian Ocean Territory', 'BN' => 'Brunei Darussalam', 'BG' => 'Bulgaria', 'BF' => 'Burkina Faso', 'BI' => 'Burundi', 'KH' => 'Cambodia', 'CM' => 'Cameroon', 'CA' => 'Canada', 'CV' => 'Cape Verde', 'KY' => 'Cayman Islands', 'CF' => 'Central African Republic', 'TD' => 'Chad', 'CL' => 'Chile', 'CN' => 'China', 'CX' => 'Christmas Island', 'CC' => 'Cocos (Keeling) Islands', 'CO' => 'Colombia', 'KM' => 'Comoros', 'CG' => 'Congo', 'CK' => 'Cook Islands', 'CR' => 'Costa Rica', 'CI' => 'Cote D\'Ivoire', 'HR' => 'Croatia', 'CU' => 'Cuba', 'CY' => 'Cyprus', 'CZ' => 'Czech Republic', 'CD' => 'Democratic Republic of Congo', 'DK' => 'Denmark', 'DJ' => 'Djibouti', 'DM' => 'Dominica', 'DO' => 'Dominican Republic', 'TP' => 'East Timor', 'EC' => 'Ecuador', 'EG' => 'Egypt', 'SV' => 'El Salvador', 'GQ' => 'Equatorial Guinea', 'ER' => 'Eritrea', 'EE' => 'Estonia', 'ET' => 'Ethiopia', 'FK' => 'Falkland Islands (Malvinas)', 'FO' => 'Faroe Islands', 'FJ' => 'Fiji', 'FI' => 'Finland', 'FR' => 'France', 'FX' => 'France, Metropolitan', 'GF' => 'French Guiana', 'PF' => 'French Polynesia', 'TF' => 'French Southern Territories', 'GA' => 'Gabon', 'GM' => 'Gambia', 'GE' => 'Georgia', 'DE' => 'Germany', 'GH' => 'Ghana', 'GI' => 'Gibraltar', 'GR' => 'Greece', 'GL' => 'Greenland', 'GD' => 'Grenada', 'GP' => 'Guadeloupe', 'GU' => 'Guam', 'GT' => 'Guatemala', 'GN' => 'Guinea', 'GW' => 'Guinea-bissau', 'GY' => 'Guyana', 'HT' => 'Haiti', 'HM' => 'Heard and Mc Donald Islands', 'HN' => 'Honduras', 'HK' => 'Hong Kong', 'HU' => 'Hungary', 'IS' => 'Iceland', 'IN' => 'India', 'ID' => 'Indonesia', 'IR' => 'Iran (Islamic Republic of)', 'IQ' => 'Iraq', 'IE' => 'Ireland', 'IL' => 'Israel', 'IT' => 'Italy', 'JM' => 'Jamaica', 'JP' => 'Japan', 'JO' => 'Jordan', 'KZ' => 'Kazakhstan', 'KE' => 'Kenya', 'KI' => 'Kiribati', 'KR' => 'Korea, Republic of', 'KW' => 'Kuwait', 'KG' => 'Kyrgyzstan', 'LA' => 'Lao People\'s Democratic Republic', 'LV' => 'Latvia', 'LB' => 'Lebanon', 'LS' => 'Lesotho', 'LR' => 'Liberia', 'LY' => 'Libyan Arab Jamahiriya', 'LI' => 'Liechtenstein', 'LT' => 'Lithuania', 'LU' => 'Luxembourg', 'MO' => 'Macau', 'MK' => 'Macedonia', 'MG' => 'Madagascar', 'MW' => 'Malawi', 'MY' => 'Malaysia', 'MV' => 'Maldives', 'ML' => 'Mali', 'MT' => 'Malta', 'MH' => 'Marshall Islands', 'MQ' => 'Martinique', 'MR' => 'Mauritania', 'MU' => 'Mauritius', 'YT' => 'Mayotte', 'MX' => 'Mexico', 'FM' => 'Micronesia, Federated States of', 'MD' => 'Moldova, Republic of', 'MC' => 'Monaco', 'MN' => 'Mongolia', 'MS' => 'Montserrat', 'MA' => 'Morocco', 'MZ' => 'Mozambique', 'MM' => 'Myanmar', 'NA' => 'Namibia', 'NR' => 'Nauru', 'NP' => 'Nepal', 'NL' => 'Netherlands', 'AN' => 'Netherlands Antilles', 'NC' => 'New Caledonia', 'NZ' => 'New Zealand', 'NI' => 'Nicaragua', 'NE' => 'Niger', 'NG' => 'Nigeria', 'NU' => 'Niue', 'NF' => 'Norfolk Island', 'KP' => 'North Korea', 'MP' => 'Northern Mariana Islands', 'NO' => 'Norway', 'OM' => 'Oman', 'PK' => 'Pakistan', 'PW' => 'Palau', 'PA' => 'Panama', 'PG' => 'Papua New Guinea', 'PY' => 'Paraguay', 'PE' => 'Peru', 'PH' => 'Philippines', 'PN' => 'Pitcairn', 'PL' => 'Poland', 'PT' => 'Portugal', 'PR' => 'Puerto Rico', 'QA' => 'Qatar', 'RE' => 'Reunion', 'RO' => 'Romania', 'RU' => 'Russian Federation', 'RW' => 'Rwanda', 'KN' => 'Saint Kitts and Nevis', 'LC' => 'Saint Lucia', 'VC' => 'Saint Vincent and the Grenadines', 'WS' => 'Samoa', 'SM' => 'San Marino', 'ST' => 'Sao Tome and Principe', 'SA' => 'Saudi Arabia', 'SN' => 'Senegal', 'SR' => 'Serbia', 'SC' => 'Seychelles', 'SL' => 'Sierra Leone', 'SG' => 'Singapore', 'SK' => 'Slovak Republic', 'SI' => 'Slovenia', 'SB' => 'Solomon Islands', 'SO' => 'Somalia', 'ZA' => 'South Africa', 'GS' => 'South Georgia And The South Sandwich Islands', 'ES' => 'Spain', 'LK' => 'Sri Lanka', 'SH' => 'St. Helena', 'PM' => 'St. Pierre and Miquelon', 'SD' => 'Sudan', 'SJ' => 'Svalbard and Jan Mayen Islands', 'SZ' => 'Swaziland', 'SE' => 'Sweden', 'CH' => 'Switzerland', 'SY' => 'Syrian Arab Republic', 'TW' => 'Taiwan', 'TJ' => 'Tajikistan', 'TZ' => 'Tanzania, United Republic of', 'TH' => 'Thailand', 'TG' => 'Togo', 'TK' => 'Tokelau', 'TO' => 'Tonga', 'TT' => 'Trinidad and Tobago', 'TN' => 'Tunisia', 'TR' => 'Turkey', 'TM' => 'Turkmenistan', 'TC' => 'Turks and Caicos Islands', 'TV' => 'Tuvalu', 'UG' => 'Uganda', 'UA' => 'Ukraine', 'AE' => 'United Arab Emirates', 'GB' => 'United Kingdom', 'US' => 'United States', 'UM' => 'United States Minor Outlying Islands', 'UY' => 'Uruguay', 'UZ' => 'Uzbekistan', 'VU' => 'Vanuatu', 'VA' => 'Vatican City State (Holy See)', 'VE' => 'Venezuela', 'VN' => 'Viet Nam', 'VG' => 'Virgin Islands (British)', 'VI' => 'Virgin Islands (U.S.)', 'WF' => 'Wallis and Futuna Islands', 'EH' => 'Western Sahara', 'YE' => 'Yemen', 'YU' => 'Yugoslavia', 'ZM' => 'Zambia', 'ZW' => 'Zimbabwe'];
+
+	private $country_groups = [
+		'APAC'  => ['AS', 'AU', 'BD', 'BN', 'BT', 'CC', 'CK', 'CN', 'CX', 'FJ', 'FM', 'GN', 'GU', 'HK', 'ID', 'IN', 'JP', 'KH', 'KI', 'KP', 'KR', 'LA', 'LK', 'MH', 'MM', 'MN', 'MO', 'MP', 'MV', 'MY', 'NC', 'NF', 'NP', 'NR', 'NU', 'NZ', 'PF', 'PH', 'PK', 'PN', 'PW', 'RU', 'SB', 'SG', 'TH', 'TK', 'TL', 'TO', 'TV', 'TW', 'VN', 'VU', 'WF', 'WS'],
+		'ASEAN' => ['BN', 'CN', 'ID', 'JP', 'KH', 'KR', 'LA', 'MM', 'MY', 'PH', 'SG', 'TH', 'VN'],
+		'BRIC'  => ['BR', 'CN', 'IN', 'RU'],
+		'BRICS' => ['BR', 'CN', 'IN', 'RU', 'ZA'],
+		'EAC'   => ['BI', 'KE', 'RW', 'SD', 'TZ', 'UG'],
+		'EFTA'  => ['CH', 'IS', 'LI', 'NO'],
+		'EMEA'  => ['AD', 'AE', 'AL', 'AM', 'AO', 'AT', 'AX', 'AZ', 'BA', 'BE', 'BG', 'BH', 'BI', 'BJ', 'BW', 'BY', 'CF', 'CG', 'CH', 'CI', 'CM', 'CV', 'CY', 'CZ', 'DE', 'DJ', 'DK', 'DZ', 'EE', 'EG', 'EH', 'ER', 'ES', 'ET', 'FI', 'FO', 'FR', 'GA', 'GB', 'GE', 'GG', 'GH', 'GI', 'GM', 'GN', 'GR', 'HR', 'HU', 'IE', 'IL', 'IM', 'IQ', 'IR', 'IS', 'IT', 'JE', 'JO', 'KE', 'KM', 'KW', 'KZ', 'LB', 'LI', 'LR', 'LS', 'LT', 'LU', 'LV', 'LY', 'MA', 'MC', 'MD', 'ME', 'MG', 'MK', 'ML', 'MR', 'MT', 'MU', 'MW', 'MZ', 'NA', 'NE', 'NL', 'NO', 'OM', 'PL', 'PT', 'QA', 'RE', 'RS', 'RU', 'RW', 'SA', 'SC', 'SD', 'SE', 'SH', 'SI', 'SK', 'SL', 'SM', 'SN', 'ST', 'SY', 'SZ', 'TD', 'TG', 'TN', 'TR', 'TZ', 'UA', 'UG', 'VA', 'YE', 'YT', 'ZA', 'ZM', 'ZW'],
+		'EU'    => ['AT', 'BE', 'BG', 'CY', 'CZ', 'DE', 'DK', 'EE', 'ES', 'FI', 'FR', 'GB', 'GR', 'HR', 'HU', 'IE', 'IT', 'LT', 'LU', 'LV', 'MT', 'NL', 'OM', 'PL', 'PT', 'SE', 'SI', 'SK'],
+	];
 
 	private $robots = [
 		'baidu'   => 'Baidu',
@@ -90,7 +101,7 @@ class IP2LocationCountryBlocker
 			if (($date = $this->get_database_date()) !== null) {
 				if (strtotime($date) < strtotime('-2 months')) {
 					$this->global_status = '
-					<div id="message" class="error">
+					<div class="error">
 						<p><strong>WARNING</strong>: Your IP2Location database was outdated. We strongly recommend you to download the latest version for accurate result.</p>
 					</div>';
 				}
@@ -106,7 +117,7 @@ class IP2LocationCountryBlocker
 			if (($date = $this->get_px_database_date()) !== null) {
 				if (strtotime($date) < strtotime('-2 months')) {
 					$this->global_status = '
-					<div id="message" class="error">
+					<div class="error">
 						<p><strong>WARNING</strong>: Your IP2Proxy database was outdated. We strongly recommend you to download the latest version for accurate result.</p>
 					</div>';
 				}
@@ -115,7 +126,7 @@ class IP2LocationCountryBlocker
 
 		if (class_exists('W3_Cache') || function_exists('wp_super_cache_init') || class_exists('Cache_Enabler') || class_exists('WpFastestCache') || class_exists('SC_Advanced_Cache') || class_exists('LiteSpeed_Cache') || class_exists('HyperCache')) {
 			$this->global_status .= '
-			<div id="message" class="error">
+			<div class="error">
 				<p><strong>ERROR</strong>: You have WordPress cache plugin installed. Please deactivate the plugin in order IP2Location Country Blocker to work properly.</p>
 			</div>';
 		}
@@ -129,8 +140,8 @@ class IP2LocationCountryBlocker
 
 				$enable_backend = (isset($_POST['submit']) && isset($_POST['enable_backend'])) ? 1 : (((isset($_POST['submit']) && !isset($_POST['enable_backend']))) ? 0 : get_option('ip2location_country_blocker_backend_enabled'));
 				$backend_block_mode = (isset($_POST['backend_block_mode'])) ? $_POST['backend_block_mode'] : get_option('ip2location_country_blocker_backend_block_mode');
-				$backend_banlist = (isset($_POST['backend_ban_list'])) ? $_POST['backend_ban_list'] : (!isset($_POST['submit']) ? get_option('ip2location_country_blocker_backend_banlist') : '');
-				$backend_banlist = (!is_array($backend_banlist)) ? [$backend_banlist] : $backend_banlist;
+				$backend_ban_list = (isset($_POST['backend_ban_list'])) ? $_POST['backend_ban_list'] : (!isset($_POST['submit']) ? get_option('ip2location_country_blocker_backend_banlist') : '');
+				$backend_ban_list = (!is_array($backend_ban_list)) ? [$backend_ban_list] : $backend_ban_list;
 				$backend_option = (isset($_POST['backend_option'])) ? $_POST['backend_option'] : get_option('ip2location_country_blocker_backend_option');
 				$backend_error_page = (isset($_POST['backend_error_page'])) ? $_POST['backend_error_page'] : get_option('ip2location_country_blocker_backend_error_page');
 				$backend_redirect_url = (isset($_POST['backend_redirect_url'])) ? $_POST['backend_redirect_url'] : get_option('ip2location_country_blocker_backend_redirect_url');
@@ -149,18 +160,33 @@ class IP2LocationCountryBlocker
 				if (isset($_POST['submit'])) {
 					if ($backend_option == 2 && !filter_var($backend_error_page, FILTER_VALIDATE_URL)) {
 						$backend_status = '
-						<div id="message" class="error">
+						<div class="error">
 							<p><strong>ERROR</strong>: Please choose a custom error page.</p>
 						</div>';
 					} elseif ($backend_option == 3 && !filter_var($backend_redirect_url, FILTER_VALIDATE_URL)) {
 						$backend_status = '
-						<div id="message" class="error">
+						<div class="error">
 							<p><strong>ERROR</strong>: Please provide a valid URL for redirection.</p>
 						</div>';
 					} else {
+						// Remove country that existed in group to prevent duplicated lookup.
+						$removed_list = [];
+						if (($groups = $this->get_group_from_list($backend_ban_list)) !== false) {
+							foreach ($groups as $group) {
+								foreach ($backend_ban_list as $country_code) {
+									if ($this->is_in_array($country_code, $this->country_groups[$group])) {
+										if (($key = array_search($country_code, $backend_ban_list)) !== false) {
+											$removed_list[] = $this->get_country_name($country_code);
+											unset($backend_ban_list[$key]);
+										}
+									}
+								}
+							}
+						}
+
 						update_option('ip2location_country_blocker_backend_enabled', $enable_backend);
 						update_option('ip2location_country_blocker_backend_block_mode', $backend_block_mode);
-						update_option('ip2location_country_blocker_backend_banlist', $backend_banlist);
+						update_option('ip2location_country_blocker_backend_banlist', $backend_ban_list);
 						update_option('ip2location_country_blocker_backend_option', $backend_option);
 						update_option('ip2location_country_blocker_backend_redirect_url', $backend_redirect_url);
 						update_option('ip2location_country_blocker_backend_error_page', $backend_error_page);
@@ -172,8 +198,9 @@ class IP2LocationCountryBlocker
 						update_option('ip2location_country_blocker_backend_block_proxy', $backend_block_proxy);
 
 						$backend_status = '
-						<div id="message" class="updated">
+						<div class="updated">
 							<p>Changes saved.</p>
+							' . ((!empty($removed_list)) ? ('<p>' . implode(', ', $removed_list) . ' has been removed from your list as part of country group.</p>') : '') . '
 						</div>';
 					}
 				}
@@ -207,13 +234,20 @@ class IP2LocationCountryBlocker
 
 									<select name="backend_ban_list[]" id="backend_ban_list" data-placeholder="Choose Country..." multiple="true" class="chosen input-field">';
 
+									foreach ($this->country_groups as $group_name => $countries) {
+										echo '
+											<option value="' . $group_name . '"' . (($this->is_in_array($group_name, $backend_ban_list)) ? ' selected' : '') . '> ' . $group_name . ' Countries</option>';
+									}
+
 									foreach ($this->countries as $country_code => $country_name) {
 										echo '
-											<option value="' . $country_code . '"' . (($this->is_in_array($country_code, $backend_banlist)) ? ' selected' : '') . '> ' . $country_name . '</option>';
+											<option value="' . $country_code . '"' . (($this->is_in_array($country_code, $backend_ban_list)) ? ' selected' : '') . '> ' . $country_name . '</option>';
 									}
 
 				echo '
 									</select>
+
+									<p><strong>Note: </strong> For EU, APAC and other country grouping, please visit <a href="https://github.com/geodatasource/country-grouping-terminology" target="_blank">GeoDataSource Country Grouping Terminology</a> for details.</p>
 								</td>
 							</tr>
 							<tr>
@@ -585,7 +619,7 @@ class IP2LocationCountryBlocker
 				if (isset($_POST['submit'])) {
 					if (!filter_var($ip_address, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)) {
 						$ip_query_status = '
-						<div id="message" class="error">
+						<div class="error inline">
 							<p><strong>ERROR</strong>: Please enter an IP address.</p>
 						</div>';
 					} else {
@@ -593,18 +627,18 @@ class IP2LocationCountryBlocker
 
 						if (empty($result['country_code'])) {
 							$ip_query_status = '
-							<div id="message" class="error">
+							<div class="error inline">
 								<p><strong>ERROR</strong>: Unable to lookup IP address <strong>' . $ip_address . '</strong>.</p>
 							</div>';
 						} else {
 							$ip_query_status = '
-							<div id="message" class="updated">
+							<div class="updated inline">
 								<p>IP address <code>' . $ip_address . '</code> belongs to <strong>' . $result['country_name'] . ' (' . $result['country_code'] . ')</strong>.</p>
 							</div>';
 
 							if (isset($result['is_proxy'])) {
 								$ip_query_status .= '
-								<div id="message" class="updated">
+								<div class="updated inline">
 									<p>Proxy: ' . (($result['is_proxy'] == 1) ? 'Yes' : 'No') . '</p>
 								</div>';
 							}
@@ -669,7 +703,7 @@ class IP2LocationCountryBlocker
 					}
 
 					$settings_status .= '
-					<div id="message" class="updated">
+					<div class="updated">
 						<p>Changes saved.</p>
 					</div>';
 				}
@@ -688,19 +722,19 @@ class IP2LocationCountryBlocker
 
 					if ((isset($response->errors)) || (!(in_array('200', $response['response'])))) {
 						$web_service_status .= '
-						<div id="message" class="error">
+						<div class="error">
 							<p><strong>ERROR</strong>: Error when accessing IP2Location web service gateway.</p>
 						</div>';
 					} elseif (!preg_match('/^[0-9]+$/', $response['body'])) {
 						$web_service_status .= '
-						<div id="message" class="error">
+						<div class="error">
 							<p><strong>ERROR</strong>: Invalid API key.</p>
 						</div>';
 					} else {
 						update_option('ip2location_country_blocker_api_key', $api_key);
 
 						$web_service_status = '
-						<div id="message" class="updated">
+						<div class="updated">
 							<p>IP2Location Web Service API key saved.</p>
 						</div>';
 					}
@@ -720,7 +754,7 @@ class IP2LocationCountryBlocker
 
 					if ((isset($response->errors)) || (!(in_array('200', $response['response'])))) {
 						$px_web_service_status .= '
-						<div id="message" class="error">
+						<div class="error">
 							<p><strong>ERROR</strong>: Error when accessing IP2Proxy web service gateway.</p>
 						</div>';
 					} else {
@@ -728,14 +762,14 @@ class IP2LocationCountryBlocker
 
 						if (!preg_match('/^\d+$/', $data->response)) {
 							$px_web_service_status .= '
-							<div id="message" class="error">
+							<div class="error">
 								<p><strong>ERROR</strong>: Invalid API key.</p>
 							</div>';
 						} else {
 							update_option('ip2location_country_blocker_px_api_key', $px_api_key);
 
 							$px_web_service_status = '
-							<div id="message" class="updated">
+							<div class="updated">
 								<p>IP2Proxy Web Service API key saved.</p>
 							</div>';
 						}
@@ -747,7 +781,7 @@ class IP2LocationCountryBlocker
 
 				if (!file_exists(IP2LOCATION_COUNTRY_BLOCKER_ROOT . get_option('ip2location_country_blocker_database'))) {
 					$settings_status .= '
-					<div id="message" class="error">
+					<div class="error">
 						<p><strong>ERROR</strong>: Unable to find the IP2Location BIN database! Please download the database at at <a href="http://www.ip2location.com/?r=wordpress" target="_blank">IP2Location commercial database</a> | <a href="http://lite.ip2location.com/?r=wordpress" target="_blank">IP2Location LITE database (free edition)</a>.</p>
 					</div>';
 				}
@@ -1069,8 +1103,8 @@ class IP2LocationCountryBlocker
 
 				$enable_frontend = (isset($_POST['submit']) && isset($_POST['enable_frontend'])) ? 1 : (((isset($_POST['submit']) && !isset($_POST['enable_frontend']))) ? 0 : get_option('ip2location_country_blocker_frontend_enabled'));
 				$frontend_block_mode = (isset($_POST['frontend_block_mode'])) ? $_POST['frontend_block_mode'] : get_option('ip2location_country_blocker_frontend_block_mode');
-				$frontend_banlist = (isset($_POST['frontend_ban_list'])) ? $_POST['frontend_ban_list'] : (!isset($_POST['submit']) ? get_option('ip2location_country_blocker_frontend_banlist') : '');
-				$frontend_banlist = (!is_array($frontend_banlist)) ? [$frontend_banlist] : $frontend_banlist;
+				$frontend_ban_list = (isset($_POST['frontend_ban_list'])) ? $_POST['frontend_ban_list'] : (!isset($_POST['submit']) ? get_option('ip2location_country_blocker_frontend_banlist') : '');
+				$frontend_ban_list = (!is_array($frontend_ban_list)) ? [$frontend_ban_list] : $frontend_ban_list;
 				$frontend_option = (isset($_POST['frontend_option'])) ? $_POST['frontend_option'] : get_option('ip2location_country_blocker_frontend_option');
 				$frontend_error_page = (isset($_POST['frontend_error_page'])) ? $_POST['frontend_error_page'] : get_option('ip2location_country_blocker_frontend_error_page');
 				$frontend_redirect_url = (isset($_POST['frontend_redirect_url'])) ? $_POST['frontend_redirect_url'] : get_option('ip2location_country_blocker_frontend_redirect_url');
@@ -1085,18 +1119,33 @@ class IP2LocationCountryBlocker
 				if (isset($_POST['submit'])) {
 					if ($frontend_option == 2 && !filter_var($frontend_error_page, FILTER_VALIDATE_URL)) {
 						$frontend_status = '
-						<div id="message" class="error">
+						<div class="error">
 							<p><strong>ERROR</strong>: Please choose a custom error page.</p>
 						</div>';
 					} elseif ($frontend_option == 3 && !filter_var($frontend_redirect_url, FILTER_VALIDATE_URL)) {
 						$frontend_status = '
-						<div id="message" class="error">
+						<div class="error">
 							<p><strong>ERROR</strong>: Please provide a valid URL for redirection.</p>
 						</div>';
 					} else {
+						// Remove country that existed in group to prevent duplicated lookup.
+						$removed_list = [];
+						if (($groups = $this->get_group_from_list($frontend_ban_list)) !== false) {
+							foreach ($groups as $group) {
+								foreach ($frontend_ban_list as $country_code) {
+									if ($this->is_in_array($country_code, $this->country_groups[$group])) {
+										if (($key = array_search($country_code, $frontend_ban_list)) !== false) {
+											$removed_list[] = $this->get_country_name($country_code);
+											unset($frontend_ban_list[$key]);
+										}
+									}
+								}
+							}
+						}
+
 						update_option('ip2location_country_blocker_frontend_enabled', $enable_frontend);
 						update_option('ip2location_country_blocker_frontend_block_mode', $frontend_block_mode);
-						update_option('ip2location_country_blocker_frontend_banlist', $frontend_banlist);
+						update_option('ip2location_country_blocker_frontend_banlist', $frontend_ban_list);
 						update_option('ip2location_country_blocker_frontend_option', $frontend_option);
 						update_option('ip2location_country_blocker_frontend_redirect_url', $frontend_redirect_url);
 						update_option('ip2location_country_blocker_frontend_error_page', $frontend_error_page);
@@ -1108,8 +1157,9 @@ class IP2LocationCountryBlocker
 						update_option('ip2location_country_blocker_frontend_block_proxy', $frontend_block_proxy);
 
 						$frontend_status = '
-						<div id="message" class="updated">
+						<div class="updated">
 							<p>Changes saved.</p>
+							' . ((!empty($removed_list)) ? ('<p>' . implode(', ', $removed_list) . ' has been removed from your list as part of country group.</p>') : '') . '
 						</div>';
 					}
 				}
@@ -1140,13 +1190,20 @@ class IP2LocationCountryBlocker
 									</fieldset>
 									<select name="frontend_ban_list[]" id="frontend_ban_list" data-placeholder="Choose Country..." multiple="true" class="chosen input-field">';
 
+									foreach ($this->country_groups as $group_name => $countries) {
+										echo '
+											<option value="' . $group_name . '"' . (($this->is_in_array($group_name, $frontend_ban_list)) ? ' selected' : '') . '> ' . $group_name . ' Countries</option>';
+									}
+
 									foreach ($this->countries as $country_code => $country_name) {
 										echo '
-											<option value="' . $country_code . '"' . (($this->is_in_array($country_code, $frontend_banlist)) ? ' selected' : '') . '> ' . $country_name . '</option>';
+											<option value="' . $country_code . '"' . (($this->is_in_array($country_code, $frontend_ban_list)) ? ' selected' : '') . '> ' . $country_name . '</option>';
 									}
 
 				echo '
 									</select>
+
+									<p><strong>Note: </strong> For EU, APAC and other country grouping, please visit <a href="https://github.com/geodatasource/country-grouping-terminology" target="_blank">GeoDataSource Country Grouping Terminology</a> for details.</p>
 								</td>
 							</tr>
 							<tr>
@@ -1272,15 +1329,22 @@ class IP2LocationCountryBlocker
 	{
 		$this->start_session();
 
+		// Stop checks for redirected visit.
+		if (isset($_SESSION['ip2location_redirected'])) {
+			unset($_SESSION['ip2location_redirected']);
+
+			return;
+		}
+
 		header('Expires: Sat, 26 Jul 1997 05:00:00 GMT');
 		header('Last-Modified: ' . gmdate('D, d M Y H:i:s') . ' GMT');
 		header('Cache-Control: max-age=0, no-cache, no-store, must-revalidate');
 		header('Pragma: no-cache');
 
-		$this->write_debug_log('Visitor [' . $this->get_ip() . '] accessed ' . basename(home_url(add_query_arg(null, null))) . '.');
+		$this->write_debug_log('Visitor [' . $this->get_ip() . '] accessing "' . basename(home_url(add_query_arg(null, null))) . '".');
 
 		if (is_admin()) {
-			$this->write_debug_log('Aborted. User is administrator.');
+			$this->write_debug_log('Rules ignored. User is administrator.');
 			unset($_SESSION['ip2location_country_blocker_secret_code']);
 
 			return;
@@ -1318,23 +1382,47 @@ class IP2LocationCountryBlocker
 
 			// Stop validation if bypass code is provided.
 			if ($bypass_code == $secret_code) {
-				$this->write_debug_log('Aborted. Bypass code found.');
+				$this->write_debug_log('Rules ignored. Bypass code found.');
 
 				return;
 			}
 
-			$result = $this->get_location($this->get_ip());
+			$result = $this->get_location($this->get_ip(), true);
 
 			if ($this->is_in_list($this->get_ip(), 'backend_ip_blacklist')) {
 				$this->write_debug_log('IP [' . $this->get_ip() . '] is in blacklist.');
 				$this->block_backend($result['country_code'], $result['country_name']);
 			}
 
-			$banlist = get_option('ip2location_country_blocker_backend_banlist');
+			$ban_list = get_option('ip2location_country_blocker_backend_banlist');
 
-			if (is_array($banlist) && $this->check_list($result['country_code'], $banlist, get_option('ip2location_country_blocker_backend_block_mode'))) {
-				$this->write_debug_log('Country [' . $result['country_code'] . '] is in block list.');
-				$this->block_backend($result['country_code'], $result['country_name']);
+			if (is_array($ban_list)) {
+				if (($groups = $this->get_group_from_list($ban_list)) !== false) {
+					if (($group = $this->check_group_list($result['country_code'], $groups)) !== false) {
+						$this->write_debug_log('Country [' . $result['country_code'] . '] [' . $group . '] is in list.');
+
+						if (get_option('ip2location_country_blocker_backend_block_mode') == 1) {
+							$this->block_backend($result['country_code'], $result['country_name']);
+						} else {
+							$this->write_debug_log('Access allowed.' . PHP_EOL);
+						}
+					} else {
+						$this->write_debug_log('Country [' . $result['country_code'] . '] not in group list.');
+
+						if (get_option('ip2location_country_blocker_backend_block_mode') == 2) {
+							$this->block_backend($result['country_code'], $result['country_name']);
+						} else {
+							$this->write_debug_log('Access allowed.' . PHP_EOL);
+						}
+					}
+				} else {
+					if ($this->check_list($result['country_code'], $ban_list, get_option('ip2location_country_blocker_backend_block_mode'))) {
+						$this->write_debug_log('Country [' . $result['country_code'] . '] ' . ((get_option('ip2location_country_blocker_backend_block_mode') == 1) ? 'is' : 'not') . ' in list.');
+						$this->block_backend($result['country_code'], $result['country_name']);
+					} else {
+						$this->write_debug_log('Access allowed.' . PHP_EOL);
+					}
+				}
 			}
 
 			if (get_option('ip2location_country_blocker_backend_block_proxy') && $result['is_proxy']) {
@@ -1371,18 +1459,42 @@ class IP2LocationCountryBlocker
 				return;
 			}
 
-			$result = $this->get_location($this->get_ip());
+			$result = $this->get_location($this->get_ip(), true);
 
 			if ($this->is_in_list($this->get_ip(), 'frontend_ip_blacklist')) {
 				$this->write_debug_log('IP [' . $this->get_ip() . '] is in blacklist.');
 				$this->block_frontend($result['country_code'], $result['country_name']);
 			}
 
-			$banlist = get_option('ip2location_country_blocker_frontend_banlist');
+			$ban_list = get_option('ip2location_country_blocker_frontend_banlist');
 
-			if (is_array($banlist) && $this->check_list($result['country_code'], $banlist, get_option('ip2location_country_blocker_frontend_block_mode'))) {
-				$this->write_debug_log('Country [' . $result['country_code'] . '] is in block list.');
-				$this->block_frontend($result['country_code'], $result['country_name']);
+			if (is_array($ban_list)) {
+				if (($groups = $this->get_group_from_list($ban_list)) !== false) {
+					if (($group = $this->check_group_list($result['country_code'], $groups)) !== false) {
+						$this->write_debug_log('Country [' . $result['country_code'] . '] [' . $group . '] is in list.');
+
+						if (get_option('ip2location_country_blocker_frontend_block_mode') == 1) {
+							$this->block_frontend($result['country_code'], $result['country_name']);
+						} else {
+							$this->write_debug_log('Access allowed.' . PHP_EOL);
+						}
+					} else {
+						$this->write_debug_log('Country [' . $result['country_code'] . '] not in group list.');
+
+						if (get_option('ip2location_country_blocker_frontend_block_mode') == 2) {
+							$this->block_frontend($result['country_code'], $result['country_name']);
+						} else {
+							$this->write_debug_log('Access allowed.' . PHP_EOL);
+						}
+					}
+				} else {
+					if ($this->check_list($result['country_code'], $ban_list, get_option('ip2location_country_blocker_frontend_block_mode'))) {
+						$this->write_debug_log('Country [' . $result['country_code'] . '] ' . ((get_option('ip2location_country_blocker_frontend_block_mode') == 1) ? 'is' : 'not') . ' in list.');
+						$this->block_frontend($result['country_code'], $result['country_name']);
+					} else {
+						$this->write_debug_log('Access allowed.' . PHP_EOL);
+					}
+				}
 			}
 
 			if (get_option('ip2location_country_blocker_frontend_block_proxy') && $result['is_proxy']) {
@@ -1504,11 +1616,11 @@ class IP2LocationCountryBlocker
 				}
 
 				// Remove existing BIN files before extract the latest BIN file.
-				$files = scandir( IP2LOCATION_COUNTRY_BLOCKER_ROOT );
+				$files = scandir(IP2LOCATION_COUNTRY_BLOCKER_ROOT);
 
-				foreach ( $files as $file ) {
-					if ( strtoupper( substr( $file, -4 ) ) == '.BIN' ) {
-						@unlink( IP2LOCATION_COUNTRY_BLOCKER_ROOT . $file );
+				foreach ($files as $file) {
+					if (strtoupper(substr($file, -4)) == '.BIN') {
+						@unlink(IP2LOCATION_COUNTRY_BLOCKER_ROOT . $file);
 					}
 				}
 
@@ -1685,7 +1797,8 @@ class IP2LocationCountryBlocker
 	{
 		// For development usage
 		if (isset($_SERVER['DEV_MODE'])) {
-			$_SERVER['REMOTE_ADDR'] = '80.239.243.251';
+			$_SERVER['REMOTE_ADDR'] = '110.159.43.90';
+			//$_SERVER['REMOTE_ADDR'] = '8.8.8.8';
 		}
 
 		if (get_option('ip2location_country_blocker_detect_forwarder_ip') == '1') {
@@ -1754,6 +1867,8 @@ class IP2LocationCountryBlocker
 
 		// Prevent infinite redirection.
 		if ($new_url == $current_url) {
+			$this->write_debug_log('Redirection aborted. Destination same as current page.');
+
 			return;
 		}
 
@@ -1765,6 +1880,8 @@ class IP2LocationCountryBlocker
 		}
 
 		$_SESSION['ip2location_redirected'] = 1;
+
+		$this->write_debug_log('Redirected visitor to "' . $url . '".' . PHP_EOL);
 
 		header('HTTP/1.1 301 Moved Permanently');
 		header('Location: ' . $url);
@@ -1815,6 +1932,8 @@ class IP2LocationCountryBlocker
 				</body>
 			</html>';
 
+			$this->write_debug_log('Access denied.' . PHP_EOL);
+
 			die;
 		}
 
@@ -1828,9 +1947,37 @@ class IP2LocationCountryBlocker
 		}
 	}
 
-	private function check_list($country_code, $banlist, $mode = 1)
+	private function check_list($country_code, $ban_list, $mode = 1)
 	{
-		return ($mode == 1) ? $this->is_in_array($country_code, $banlist) : !$this->is_in_array($country_code, $banlist);
+		return ($mode == 1) ? $this->is_in_array($country_code, $ban_list) : !$this->is_in_array($country_code, $ban_list);
+	}
+
+	private function check_group_list($country_code, $groups)
+	{
+		foreach ($groups as $group) {
+			if (!isset($this->country_groups[$group])) {
+				continue;
+			}
+
+			if ($this->is_in_array($country_code, $this->country_groups[$group])) {
+				return $group;
+			}
+		}
+
+		return false;
+	}
+
+	private function get_group_from_list($ban_list)
+	{
+		$groups = [];
+
+		foreach ($ban_list as $item) {
+			if ($this->is_in_array($item, array_keys($this->country_groups))) {
+				$groups[] = $item;
+			}
+		}
+
+		return (empty($groups)) ? false : $groups;
 	}
 
 	private function is_in_array($needle, $array)
@@ -1844,12 +1991,9 @@ class IP2LocationCountryBlocker
 
 	private function get_location($ip, $use_cache = false)
 	{
-		$this->write_debug_log('Visitor IP: ' . $ip);
-
 		// Read result from session to prevent duplicate lookup.
 		if (isset($_SESSION[$ip . '_country_code']) && !empty($_SESSION[$ip . '_country_code']) && isset($_SESSION[$ip . '_is_proxy']) && $use_cache) {
-			$this->write_debug_log('Country Code: ' . $_SESSION[$ip . '_country_code'] . ' (Session)');
-			$this->write_debug_log('Country Name: ' . $_SESSION[$ip . '_country_name'] . ' (Session)');
+			$this->write_debug_log($ip . ' -> ' . $_SESSION[$ip . '_country_name'] . ' (' . $_SESSION[$ip . '_country_code'] . ') [SESSION]');
 
 			return [
 				'country_code' => $_SESSION[$ip . '_country_code'],
@@ -1889,12 +2033,12 @@ class IP2LocationCountryBlocker
 				$_SESSION[$ip . '_country_code'] = $response['body'];
 				$_SESSION[$ip . '_country_name'] = $this->get_country_name($response['body']);
 
-				$this->write_debug_log('Country Code: ' . $_SESSION[$ip . '_country_code']);
-				$this->write_debug_log('Country Name: ' . $_SESSION[$ip . '_country_name']);
+				$this->write_debug_log($ip . ' -> ' . $_SESSION[$ip . '_country_name'] . ' (' . $_SESSION[$ip . '_country_code'] . ')');
 
 				$result = [
 					'country_code' => $_SESSION[$ip . '_country_code'],
 					'country_name' => $_SESSION[$ip . '_country_name'],
+					'is_proxy'     => '',
 				];
 			break;
 
@@ -1922,13 +2066,15 @@ class IP2LocationCountryBlocker
 				$_SESSION[$ip . '_country_code'] = $response['countryCode'];
 				$_SESSION[$ip . '_country_name'] = $response['countryName'];
 
-				$this->write_debug_log('Country Code: ' . $_SESSION[$ip . '_country_code']);
-				$this->write_debug_log('Country Name: ' . $_SESSION[$ip . '_country_name']);
+				$this->write_debug_log($ip . ' -> ' . $_SESSION[$ip . '_country_name'] . ' (' . $_SESSION[$ip . '_country_code'] . ')');
 
 				$result = [
 					'country_code' => $_SESSION[$ip . '_country_code'],
 					'country_name' => $_SESSION[$ip . '_country_name'],
+					'is_proxy'     => '',
 				];
+
+				unset($db);
 			break;
 		}
 
