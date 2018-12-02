@@ -5,7 +5,7 @@ Donate link: https://www.ip2location.com
 Tags: ip2location, block country, block proxy, redirection, ip address, 403, ipv4, ipv6, detect proxy, ip2proxy
 Requires at least: 2.0
 Tested up to: 4.9
-Stable tag: 2.14.0
+Stable tag: 2.14.1
 
 Blocks unwanted visitors from accessing your frontend (blog pages) or backend (admin area) by countries or proxy servers.
 
@@ -16,7 +16,9 @@ This plugin enables user to block unwanted visitors from accessing your frontend
 Key Features
 
 * Allow you to block the access from multiple countries.
+* Allow you to block the access by country grouping, such as EU, APAC, and so on.
 * Allow you to block the access from anonymous proxies.
+* Allow you to block the access by IP ranges.
 * Allow you to whitelist the crawler, for example, Google, Bing, Yandex, and so on, to index your pages (SEO friendly).
 * Supports IPv4 and IPv6
 * Default to 403 error (Permission Denied) display
@@ -84,6 +86,7 @@ Send us email at support@ip2location.com
 
 == Changelog ==
 
+* 2.14.1 Updated country list based on latest ISO-3166 standards.
 * 2.14.0 Added country grouping to block several countries at once.
 * 2.13.2 Fixed database update issue.
 * 2.13.1 Minor bug fixed.
