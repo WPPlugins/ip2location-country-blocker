@@ -3,7 +3,7 @@
  * Plugin Name: IP2Location Country Blocker
  * Plugin URI: http://ip2location.com/tutorials/wordpress-ip2location-country-blocker
  * Description: Block visitors from accessing your website or admin area by their country.
- * Version: 2.14.1
+ * Version: 2.14.2
  * Author: IP2Location
  * Author URI: http://www.ip2location.com.
  */
@@ -1795,28 +1795,23 @@ class IP2LocationCountryBlocker
 
 	private function get_ip()
 	{
-		// For development usage
-		if (isset($_SERVER['DEV_MODE'])) {
-			$_SERVER['REMOTE_ADDR'] = '110.159.43.90';
-			//$_SERVER['REMOTE_ADDR'] = '8.8.8.8';
+		// Get server IP address
+		$server_ip = (isset($_SERVER['SERVER_ADDR'])) ? $_SERVER['SERVER_ADDR'] : '';
+
+		// If website is hosted behind CloudFlare protection.
+		if (isset($_SERVER['HTTP_CF_CONNECTING_IP']) && filter_var($_SERVER['HTTP_CF_CONNECTING_IP'], FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)) {
+			return $_SERVER['HTTP_CF_CONNECTING_IP'];
 		}
 
-		if (get_option('ip2location_country_blocker_detect_forwarder_ip') == '1') {
-			// If website is hosted behind CloudFlare protection.
-			if (isset($_SERVER['HTTP_CF_CONNECTING_IP']) && filter_var($_SERVER['HTTP_CF_CONNECTING_IP'], FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)) {
-				return $_SERVER['HTTP_CF_CONNECTING_IP'];
-			}
+		if (isset($_SERVER['X-Real-IP']) && filter_var($_SERVER['X-Real-IP'], FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)) {
+			return $_SERVER['X-Real-IP'];
+		}
 
-			if (isset($_SERVER['X-Real-IP']) && filter_var($_SERVER['X-Real-IP'], FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)) {
-				return $_SERVER['X-Real-IP'];
-			}
+		if (isset($_SERVER['HTTP_X_FORWARDED_FOR'])) {
+			$ip = trim(current(explode(',', $_SERVER['HTTP_X_FORWARDED_FOR'])));
 
-			if (isset($_SERVER['HTTP_X_FORWARDED_FOR'])) {
-				$ip = trim(current(explode(',', $_SERVER['HTTP_X_FORWARDED_FOR'])));
-
-				if (filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)) {
-					return $ip;
-				}
+			if (filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE) && $ip != $server_ip) {
+				return $ip;
 			}
 		}
 
