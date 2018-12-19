@@ -3,7 +3,7 @@
  * Plugin Name: IP2Location Country Blocker
  * Plugin URI: http://ip2location.com/tutorials/wordpress-ip2location-country-blocker
  * Description: Block visitors from accessing your website or admin area by their country.
- * Version: 2.14.2
+ * Version: 2.14.3
  * Author: IP2Location
  * Author URI: http://www.ip2location.com.
  */
