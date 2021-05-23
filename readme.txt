@@ -4,8 +4,8 @@ Contributors: IP2Location
 Donate link: https://www.ip2location.com
 Tags: ip2location, block country, block proxy, redirection, ip address, 403, ipv4, ipv6, detect proxy, ip2proxy, ip geolocation
 Requires at least: 2.0
-Tested up to: 5.4.1
-Stable tag: 2.19.18
+Tested up to: 5.7
+Stable tag: 2.25.15
 
 Blocks unwanted visitors from accessing your frontend (blog pages) or backend (admin area) by countries or proxy servers.
 
@@ -88,6 +88,37 @@ Send us email at support@ip2location.com
 
 
 == Changelog ==
+* 2.25.15 Fixed setup issue for commercial database.
+* 2.25.14 Fixed incorrect country detected when proxy database enabled.
+* 2.25.13 Fixed library for backward compatibilities.
+* 2.25.12 Updated EU countries list.
+* 2.25.11 Fixed whitespace issue in Ajax callings.
+* 2.25.10 Use PX2 database as default for proxy lookup.
+* 2.25.9 Fixed file permission issues for some users.
+* 2.25.8 Improved manually uploaded BIN database detection.
+* 2.25.7 Removed memory restriction on IP2Proxy database download.
+* 2.25.6 Fixed missing default value on activate.
+* 2.25.5 Fixed IP2Proxy library to support PHP 7.0 and below.
+* 2.25.4 Prevent web browser from caching plugin scripts.
+* 2.25.3 Added bcmath extension checking during setup.
+* 2.25.2 Fixed setup guide issues due to memory limit when downloading IP2Proxy database.
+* 2.25.1 Fixed download issues for LITE users.
+* 2.25.0 Improved UI and added setup guide for new user.
+* 2.24.1 Tested up to WordPress 5.6.
+* 2.24.0 Added tour guide for new user.
+* 2.23.1 Updated IP2Location library to support earlier version of PHP.
+* 2.23.0 Updated file structures to use composer for IP2Location libraries.
+* 2.22.1 Minor UI update.
+* 2.22.0 Added support for blocking using proxy type.
+* 2.21.2 Fixed deactivation issue when conflicting with other plugins.
+* 2.21.1 Tested with WordPress 5.5.
+* 2.21.0 Added URL in email notification.
+* 2.20.2 Fixed warning when IP2Proxy database is not in use.
+* 2.20.1 Updated IP2Location library to support older PHP version.
+* 2.20.0 Implemented internal cache and fixed several bugs.
+* 2.19.21 Cleaned up codes and sanitized user inputs.
+* 2.19.20 Fixed variable error.
+* 2.19.19 Added attribution instructions.
 * 2.19.18 Fixed deactivation issue.
 * 2.19.17 Fixed version issue.
 * 2.19.16 Updated readme.txt.
@@ -234,3 +265,5 @@ Send us email at support@ip2location.com
 1. You can now start using IP2Location Country Blocker to block visitors.
 
 Please take note that this plugin requires minimum **PHP version 5.4**.
+
+* If you are using IP2Location LITE database, please follow [these instructions](https://blog.ip2location.com/knowledge-base/how-to-add-an-attribution-in-wordpress-when-using-ip2location-lite-database/) to add attribution into your website.

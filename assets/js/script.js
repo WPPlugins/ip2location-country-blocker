@@ -83,45 +83,237 @@ jQuery(document).ready(function($){
 		}
 	});
 
-	$('#download').on('click', function(e){
+	$('.ip2location-close').on('click', function() {
+		$(this).parent().parent().css('display', 'none');
+	});
+
+	$('#download_ip2location_database, #update_ip2location_database').on('click', function(e) {
 		e.preventDefault();
 
-		if ($('#database_name').val().length == 0 || $('#token').val().length == 0){
-			$('#download_status').html('<div id="message" class="error"><p><strong>ERROR</strong>: Please make sure you have entered the login crendential.</p></div>');
-			return;
+		$('#download_token').parent().find('div').remove();
+
+		if ($('#download_token').val().length > 0) {
+			$('#download-database-modal').css('display', 'block');
+
+			$('#download_status').html('<span class="dashicons dashicons-update spin"></span> Downloading IP2Location database...');
+
+			$.post(ajaxurl, { action: 'ip2location_country_blocker_download_database', database: 'DB1' }, function(response) {
+				response = response.replace(/^\s+|\s+$/g, '');
+
+				if (response == 'SUCCESS') {
+					$('#download_status').html('<span class="dashicons dashicons-yes-alt"></span> Successfully updated IP2Location database. Please refresh information by <a href="javascript:;" id="reload">reloading</a> the page.</p></div>');
+
+					$('#reload').on('click', function(){
+						window.location = window.location.href.split('#')[0];
+					});
+				}
+				else {
+					$('#download_status').html('<span class="dashicons dashicons-warning"></span>' + response);
+				}
+			}).always(function() {
+				$('#database_name').val('');
+				
+				$('#database_name,#token,#download').prop('disabled', false);
+				$('#ip2location-download-progress').hide();
+			});
+		} else {
+			$('#download_token').parent().prepend('<div class="text-danger"><small>Please enter download token.</small></div>');
+			$('html, body').animate({
+				scrollTop: $('#download_token').offset().top
+			}, 500);
 		}
+	});
 
-		$('#download_status').html('');
-		$('#database_name,#token,#download').prop('disabled', true);
-		$('#ip2location-download-progress').show();
+	$('#download_ip2proxy_database, #update_ip2proxy_database').on('click', function(e) {
+		e.preventDefault();
 
-		$.post(ajaxurl, { action: 'update_ip2location_country_blocker_database', database: $('#database_name').val(), token: $('#token').val() }, function(response) {
-			if (response == 'SUCCESS') {
-				alert('Download completed.');
+		$('#download_token').parent().find('div').remove();
 
-				$('#download_status').html('<div id="message" class="updated"><p>Successfully downloaded the ' + $('#database_name :selected').text() + ' BIN database. Please refresh information by <a href="javascript:;" id="reload">reloading</a> the page.</p></div>');
+		if ($('#download_token').val().length > 0) {
+			$('#download-database-modal').css('display', 'block');
 
-				$('#reload').on('click', function(){
-					window.location = window.location.href.split('#')[0];
+			$('#download_status').html('<span class="dashicons dashicons-update spin"></span> Downloading IP2Proxy database...');
+
+			$.post(ajaxurl, { action: 'ip2location_country_blocker_download_database', database: 'PX2' }, function(response) {
+				response = response.replace(/^\s+|\s+$/g, '');
+
+				if (response == 'SUCCESS') {
+					$('#download_status').html('<span class="dashicons dashicons-yes-alt"></span> Successfully updated IP2Proxy database. Please refresh information by <a href="javascript:;" id="reload">reloading</a> the page.</p></div>');
+
+					$('#reload').on('click', function(){
+						window.location = window.location.href.split('#')[0];
+					});
+				} else if (response == 'SKIP') {
+					$('#download_status').html('<span class="dashicons dashicons-warning"></span>IP2Proxy requires at least 512MB memory in your PHP settings to complete the download.');
+				} else {
+					$.post(ajaxurl, { action: 'ip2location_country_blocker_download_database', database: 'PX1' }, function(response) {
+						response = response.replace(/^\s+|\s+$/g, '');
+
+						if (response == 'SUCCESS') {
+							$('#download_status').html('<span class="dashicons dashicons-yes-alt"></span> Successfully updated IP2Proxy database. Please refresh information by <a href="javascript:;" id="reload">reloading</a> the page.</p></div>');
+
+							$('#reload').on('click', function(){
+								window.location = window.location.href.split('#')[0];
+							});
+						} else if (response == 'SKIP') {
+							$('#download_status').html('<span class="dashicons dashicons-warning"></span>IP2Proxy requires at least 512MB memory in your PHP settings to complete the download.');
+						} else {
+							$('#download_status').html('<span class="dashicons dashicons-warning"></span>' + response);
+						}
+					})
+						.error(function() {
+							$('#download_status').html('<span class="dashicons dashicons-warning"></span> Download skipped. Unable to setup IP2Proxy database due to insufficient system resources.');
+						})
+						.always(function() {
+							$('#database_name').val('');
+							
+							$('#database_name,#token,#download').prop('disabled', false);
+							$('#ip2location-download-progress').hide();
+						});
+				}
+			})
+				.error(function() {
+					$('#download_status').html('<span class="dashicons dashicons-warning"></span> Download skipped. Unable to setup IP2Proxy database due to insufficient system resources.');
+				})
+				.always(function() {
+					$('#database_name').val('');
+					
+					$('#database_name,#token,#download').prop('disabled', false);
+					$('#ip2location-download-progress').hide();
 				});
-			}
-			else {
-				alert('Download process aborted.');
-
-				$('#download_status').html('<div id="message" class="error"><p><strong>ERROR</strong>: Failed to download ' + $('#database_name :selected').text() + ' BIN database. Please make sure you correctly enter the login crendential.</p></div>');
-			}
-		}).always(function() {
-			$('#database_name').val('');
-			
-			$('#database_name,#token,#download').prop('disabled', false);
-			$('#ip2location-download-progress').hide();
-		});
+		} else {
+			$('#download_token').parent().prepend('<div class="text-danger"><small>Please enter download token.</small></div>');
+			$('html, body').animate({
+				scrollTop: $('#download_token').offset().top
+			}, 500);
+		}
 	});
 
 	$('#btn-purge').on('click', function(e) {
 		if (!confirm('WARNING: All data will be permanently deleted from the storage. Are you sure you want to proceed with the deletion?')) {
 			e.preventDefault();
 		}
+	});
+
+	$('#btn-get-started').on('click', function(e) {
+		e.preventDefault();
+
+		$('#modal-get-started').css('display', 'none');
+		$('#modal-step-1').css('display', 'block');
+	});
+
+	$('#setup_token').on('input', function() {
+		$('#btn-to-step-2').prop('disabled', !($(this).val().length == 64));
+	});
+
+	$('#btn-to-step-2').on('click', function(e) {
+		e.preventDefault();
+
+		var $btn = $(this);
+
+		$('#token_status').html('<span class="dashicons dashicons-update spin"></span> Validating download token...');
+		$btn.prop('disabled', true);
+
+		$.post(ajaxurl, { action: 'ip2location_country_blocker_validate_token', token: $('#setup_token').val() }, function(response) {
+			response = response.replace(/^\s+|\s+$/g, '');
+
+			if (response == 'SUCCESS') {
+				$('#token_status').html('<span class="dashicons dashicons-yes-alt"></span> Download token is valid.</div>');
+
+				$('#modal-step-1').css('display', 'none');
+				$('#modal-step-2').css('display', 'block');
+				$('#btn-to-step-3').prop('disabled', true);
+
+				$('#ip2location_download_status').html('<span class="dashicons dashicons-update spin"></span> Downloading IP2Location database...');
+				$('#ip2proxy_download_status').html('');
+
+				$.post(ajaxurl, { action: 'ip2location_country_blocker_download_database', database: 'DB1' }, function(response) {
+					response = response.replace(/^\s+|\s+$/g, '');
+
+					if (response == 'SUCCESS') {
+						$('#ip2location_download_status').html('<span class="dashicons dashicons-yes-alt"></span> IP2Location database successfully downloaded.</p></div>');
+
+						$('#ip2proxy_download_status').html('<span class="dashicons dashicons-update spin"></span> Downloading IP2Proxy database...');
+
+						$.post(ajaxurl, { action: 'ip2location_country_blocker_download_database', database: 'PX1' }, function(response) {
+							response = response.replace(/^\s+|\s+$/g, '');
+
+							if (response == 'SUCCESS') {
+								$('#ip2proxy_download_status').html('<span class="dashicons dashicons-yes-alt"></span> IP2Proxy database successfully downloaded.</p></div>');
+
+								$('#btn-to-step-3').prop('disabled', false);
+							} else if (response == 'SKIP') {
+								$('#ip2proxy_download_status').html('<span class="dashicons dashicons-warning"></span> Download skipped. IP2Proxy requires at least 512MB in your PHP settings to complete the download.');
+								$('#btn-to-step-3').prop('disabled', false);
+							} else {
+								$('#ip2proxy_download_status').html('<span class="dashicons dashicons-warning"></span>' + response);
+								$('#btn-to-step-3').prop('disabled', false);
+							}
+						})
+							.error(function() {
+								$('#ip2proxy_download_status').html('<span class="dashicons dashicons-warning"></span> Download skipped. Unable to setup IP2Proxy database due to insufficient system resources.');
+									$('#btn-to-step-3').prop('disabled', false);
+							})
+							.always(function() {
+								$('#btn-to-step-1').prop('disabled', false);
+							});
+					}
+					else {
+						$('#ip2location_download_status').html('<span class="dashicons dashicons-warning"></span>' + response);
+					}
+				}).always(function() {
+					$('#btn-to-step-1').prop('disabled', false);
+				});
+			}
+			else {
+				$('#token_status').html('<span class="dashicons dashicons-warning"></span>' + response);
+			}
+		}).always(function() {
+		});
+	});
+
+	$('#btn-to-step-1').on('click', function(e) {
+		e.preventDefault();
+
+		$('#modal-step-1').css('display', 'block');
+		$('#modal-step-2').css('display', 'none');
+		$('#btn-to-step-2').prop('disabled', false);
+	});
+
+	$('#btn-back-to-step-2').on('click', function(e) {
+		e.preventDefault();
+
+		$('#modal-step-2').css('display', 'block');
+		$('#modal-step-3').css('display', 'none');
+	});
+
+	$('#btn-to-step-3').on('click', function(e) {
+		e.preventDefault();
+
+		$('#modal-step-3').css('display', 'block');
+		$('#modal-step-2').css('display', 'none');
+
+		$('#frontend_ban_list').chosen('destroy').chosen();
+
+		$('input[name="frontend_block_mode"], #frontend_ban_list').on('change', function(e) {
+			$('#btn-to-step-4').prop('disabled', true);
+
+			$('.chosen').trigger('chosen:updated');
+
+			if ($('#frontend_ban_list').val().length > 0 && $('input[name="frontend_block_mode"]:checked').length > 0) {
+				$('#btn-to-step-4').prop('disabled', false);
+			}
+		});
+	});
+
+	$('#btn-to-step-4').on('click', function() {
+		$.post(ajaxurl, { action: 'ip2location_country_blocker_save_rules', mode: $('input[name="frontend_block_mode"]:checked').val(), countries: $('#frontend_ban_list').val() }, function(response) {
+			$('#modal-step-3').css('display', 'none');
+			$('#modal-step-4').css('display', 'block');
+		}).always(function() {
+			$('#modal-step-3').css('display', 'none');
+			$('#modal-step-4').css('display', 'block');
+		});
 	});
 
 	function refresh_frontend_settings(){

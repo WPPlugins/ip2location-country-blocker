@@ -1,30 +1,4 @@
 jQuery(document).ready(function($) {
-	$('#ip2location-country-blocker-feedback-modal').dialog({
-		title: 'Quick Feedback',
-		dialogClass: 'wp-dialog',
-		autoOpen: false,
-		draggable: false,
-		width: 'auto',
-		modal: true,
-		resizable: false,
-		closeOnEscape: false,
-		position: {
-			my: 'center',
-			at: 'center',
-			of: window
-		},
-				
-		open: function() {
-			$('.ui-widget-overlay').bind('click', function() {
-				$('#ip2location-country-blocker-feedback-modal').dialog('close');
-			});
-		},
-			
-		create: function() {
-			$('.ui-dialog-titlebar-close').addClass('ui-button');
-		},
-	});
-
 	$('.deactivate a').each(function(i, ele) {
 		if ($(ele).attr('href').indexOf('ip2location-country-blocker') > -1) {
 			$('#ip2location-country-blocker-feedback-modal').find('a').attr('href', $(ele).attr('href'));
@@ -32,8 +6,17 @@ jQuery(document).ready(function($) {
 			$(ele).on('click', function(e) {
 				e.preventDefault();
 
+				if (!$('#ip2location-country-blocker-feedback-modal').length) {
+					window.location.href = $(ele).attr('href');
+					return;
+				}
+
 				$('#ip2location-country-blocker-feedback-response').html('');
-				$('#ip2location-country-blocker-feedback-modal').dialog('open');
+				$('#ip2location-country-blocker-feedback-modal').css('display', 'block');
+			});
+
+			$('#ip2location-country-blocker-feedback-modal .ip2location-close').on('click', function() {
+				$('#ip2location-country-blocker-feedback-modal').css('display', 'none');
 			});
 
 			$('input[name="ip2location-country-blocker-feedback"]').on('change', function(e) {
