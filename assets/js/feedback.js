@@ -40,6 +40,7 @@ jQuery(document).ready(function($) {
 						action: 'ip2location_country_blocker_submit_feedback',
 						feedback: $('input[name="ip2location-country-blocker-feedback"]:checked').val(),
 						others: $('#ip2location-country-blocker-feedback-other').val(),
+						__nonce: $('#ip2location_country_blocker_feedback_nonce').val(),
 					}, function(response) {
 						window.location = $(ele).attr('href');
 					}).always(function() {

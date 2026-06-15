@@ -4,12 +4,12 @@ if (!defined('WP_UNINSTALL_PLUGIN')) {
 	exit;
 }
 
-global $wpdb;
-
 delete_option('ip2location_country_blocker_access_email_notification');
 delete_option('ip2location_country_blocker_api_key');
+delete_option('ip2location_country_blocker_backend_auto_block_threshold');
 delete_option('ip2location_country_blocker_backend_banlist');
 delete_option('ip2location_country_blocker_backend_block_mode');
+delete_option('ip2location_country_blocker_backend_block_proxy_type');
 delete_option('ip2location_country_blocker_backend_block_proxy');
 delete_option('ip2location_country_blocker_backend_bots_list');
 delete_option('ip2location_country_blocker_backend_enabled');
@@ -23,9 +23,12 @@ delete_option('ip2location_country_blocker_bypass_code');
 delete_option('ip2location_country_blocker_database');
 delete_option('ip2location_country_blocker_debug_log_enabled');
 delete_option('ip2location_country_blocker_detect_forwarder_ip');
+delete_option('ip2location_country_blocker_download_ipv4_only');
 delete_option('ip2location_country_blocker_email_notification');
+delete_option('ip2location_country_blocker_frontend_auto_block_threshold');
 delete_option('ip2location_country_blocker_frontend_banlist');
 delete_option('ip2location_country_blocker_frontend_block_mode');
+delete_option('ip2location_country_blocker_frontend_block_proxy_type');
 delete_option('ip2location_country_blocker_frontend_block_proxy');
 delete_option('ip2location_country_blocker_frontend_bots_list');
 delete_option('ip2location_country_blocker_frontend_enabled');
@@ -41,8 +44,10 @@ delete_option('ip2location_country_blocker_lookup_mode');
 delete_option('ip2location_country_blocker_px_api_key');
 delete_option('ip2location_country_blocker_px_database');
 delete_option('ip2location_country_blocker_px_lookup_mode');
+delete_option('ip2location_country_blocker_real_ip_header');
 delete_option('ip2location_country_blocker_token');
 
-$wpdb->query('DROP TABLE IF EXISTS ' . $wpdb->prefix . 'ip2location_country_blocker_log');
+$GLOBALS['wpdb']->query('DROP TABLE IF EXISTS ' . $GLOBALS['wpdb']->prefix . 'ip2location_country_blocker_log');
+$GLOBALS['wpdb']->query('DROP TABLE IF EXISTS ' . $GLOBALS['wpdb']->prefix . 'ip2location_country_blocker_rate_limit_log');
 
 wp_cache_flush();

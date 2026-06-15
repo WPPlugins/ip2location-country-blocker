@@ -6,4 +6,6 @@ $vendorDir = dirname(dirname(__FILE__));
 $baseDir = dirname($vendorDir);
 
 return array(
+    'IP2Proxy\\' => array($vendorDir . '/ip2location/ip2proxy-php/src'),
+    'IP2Location\\' => array($vendorDir . '/ip2location/ip2location-php/src'),
 );
