@@ -2,16 +2,21 @@
 
 Contributors: IP2Location
 Donate link: https://www.ip2location.com
-Tags: ip2location, block country, block proxy, redirection, ip address, 403, ipv4, ipv6, detect proxy, ip2proxy
-Requires at least: 2.0
-Tested up to: 5.0.1
-Stable tag: 2.14.3
+Tags: ip2location, block country, block proxy, redirection, ip address
+Requires at least: 4.7
+Tested up to: 7.1
+Stable tag: 2.46.4
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Blocks unwanted visitors from accessing your frontend (blog pages) or backend (admin area) by countries or proxy servers.
 
 == Description ==
 
-This plugin enables user to block unwanted visitors from accessing your frontend (blog pages) or backend (admin area) by countries or proxy servers.
+*This plugin will NOT work if any cache plugin is enabled.*
+
+This plugin enables user to block unwanted traffic from accessing your frontend (blog pages) or backend (admin area) by countries or proxy servers. It helps to reduce spam and unwanted sign ups easily by preventing unwanted visitors from browsing a particular page or entire website.
+
 
 Key Features
 
@@ -23,26 +28,26 @@ Key Features
 * Supports IPv4 and IPv6
 * Default to 403 error (Permission Denied) display
 * Allow you to customize your own 403 page.
-* Send you email notification if some one is trying to access your admin area.
+* Send you an email notification if some one is trying to access your admin area.
 * Provide you statistical report of traffics blocked.
 
-This plugin supports both IP2Location BIN data and web service for geolocation queries. If you would like to use the BIN data, you can easily download and update the BIN data via the plugin settings page. Alternatively, you can also manually download and update the BIN data file using the below links:
+This plugin supports both IP2Location BIN data and web service for IP geolocation lookup. If you would like to use the IP2Location geolocation BIN data, you can easily download and update the BIN data via the plugin settings page. Alternatively, you can also download and update the BIN data file manually using the below links:
 
-Geolocation file download:
+IP Geolocation file download:
 [IP2Location & IP2Proxy LITE database (Free)](https://lite.ip2location.com "IP2Location LITE database")
 [IP2Location & IP2Proxy Commercial database (Comprehensive)](https://ip2location.com "IP2Location commercial database")
 
-If you would like to use the web service, please visit [IP2Location Web Service](https://www.ip2location.com/web-service "IP2Location Web Service") or [IP2Location Web Service](https://www.ip2location.com/ip2proxy-web-service "IP2Proxy Web Service") for details.
+To use the IP2Location IP geolocation web service (REST API) for geolocation, you'll need to register an account at [IP2Location.io IP Geolocation API](https://www.ip2location.io "IP2Location.io IP Geolocation API"). A free plan is available.
 
 = More Information =
 Please visit us at [https://www.ip2location.com](https://www.ip2location.com "https://www.ip2location.com")
 
 == Frequently Asked Questions ==
 = Do I need to download the BIN file after the plugin installation? =
-Yes, the plugin only provide you an outdated sample BIN file.
+Yes, please download the latest DB1 BIN file for a quick test from [https://lite.ip2location.com/database/ip-country](https://lite.ip2location.com/database/ip-country "https://lite.ip2location.com/database/ip-country")
 
 = Where can I download the BIN file? =
-You can download the free LITE edition at [https://lite.ip2location.com](https://lite.ip2location.com "https://lite.ip2location.com") or commercial edition at [https://www.ip2location.com](https://www.ip2location.com "https://www.ip2location.com"). Decompress the downloaded .BIN file and upload it to `wp-content/plugins/ip2location-country-blocker`.
+You can download the free LITE edition at [https://lite.ip2location.com](https://lite.ip2location.com "https://lite.ip2location.com") or commercial edition at [https://www.ip2location.com](https://www.ip2location.com "https://www.ip2location.com"). Decompress the downloaded .BIN file and upload it to `wp-content/uploads/ip2location`.
 
 = Do I need to update the BIN file? =
 We encourage you to update your BIN file every month so that your plugin works with the latest IP geolocation result. The update usually be ready on the 1st week of every calendar month.
@@ -51,7 +56,7 @@ We encourage you to update your BIN file every month so that your plugin works w
 The frontend means your blog pages.
 
 = What is the backend? =
-The backend means the wordpress admin pages.
+The backend means the WordPress admin pages.
 
 = Can I select multiple countries for blocking? =
 Yes, you can.
@@ -60,31 +65,212 @@ Yes, you can.
 Yes, you can use the default 403 provided in this plugin.
 
 = Can I custom my own error page? =
-Yes, you can create a new page on wordpress and design your own error display. Once completed, you can mark your error page as "private" and configure the error redirection at the setting page.
+Yes, you can create a new page on WordPress and design your own error display. Once completed, you can mark your error page as "private" and configure the error redirection at the setting page.
 
-= Can I configure email notification if user was trying to access my admin page? =
-Yes, you can configure email notification if an user from blocked countries list was trying to access your admin page.
+= Can I configure email notification if someone tries to access my admin page? =
+Yes, you can configure email notification if an user from blocked countries list attempting to access your admin page.
 
 = Does this plugin works with "Cache Plugin", such as W3 Total Cache?
-No. You must disable the "Cache Plugin" for our plugin to function correctly.
+No. You will need to disable the "Cache Plugin" for our plugin to function correctly.
 
 = How do I test the plugin?
-You can use https://www.locabrowser.com to test the result.
+Please visit https://www.locabrowser.com for proxy/VPN services to test the geolocation result.
+
+= I can't access my website, deactivating or uninstalling does not change anything =
+It might be a problem with your local caches. Please clear your server and browser cache.
 
 = Unable to find your answer here? =
 Send us email at support@ip2location.com
 
 == Screenshots ==
 
-1. **Country lookup by ip address** - Allow you to perform country lookup by entering a IP address.
+1. **Country lookup by IP address** - Allow you to perform country lookup by entering a IP address.
 2. **Frontend blocking** - Select countries that you would like to block from accessing your blog pages. Page redirection supported.
 3. **Backend blocking** - Select countries that you would like to block the visitors from accessing your admin area (wp-login) page. Page redirection supported.
-4. **Custom error page** - Custom your own error page to suit your wordpress theme.
+4. **Custom error page** - Custom your own error page to suit your WordPress theme.
 5. **Email Alert** - Notify you with details when an user was trying to access your admin page.
 6. **Statistic Page** - View blocked traffics and countries.
 
 
 == Changelog ==
+* 2.46.4 Fixed the frontend redirect being skipped on the homepage for targets ending with a slash.
+* 2.46.3 Added translators comments, removed unnecessary links.
+* 2.46.2 Restored the missing admin menu icon.
+* 2.46.1 Fixed exemption for admin AJAX requests.
+* 2.46.0 Added role-based bypass and a WooCommerce restrictions page. Grouped the debug options into a Debugging section on the Settings page.
+* 2.45.2 Fixed some potential PHP warnings.
+* 2.45.1 Improve cache cleaning process.
+* 2.45.0 Added option to trust the X-Forwarded-For header to detect the visitor IP (disabled by default).
+* 2.44.3 Fixed new setup wizard loading issues.
+* 2.44.2 Tested up to WordPress 7.1.
+* 2.44.1 Fixed UI alignment issue in plugins list page.
+* 2.44.0 Disable blocking when request coming from WP CLI.
+* 2.43.3 Pumped version number.
+* 2.43.2 Added option to enable/disable lookup cache. Fixed script enqueue issues when WordPress primary language is not English.
+* 2.43.1 Fixed missing closing tag in settings page.
+* 2.43.0 Added custom 403 error page HTML, IP blacklist/whitelist export, and IP import validation feedback. Improve statistics page.
+* 2.42.3 Fixed backend blocking not applied on admin pages. Fixed frontend rate limit cleanup table. Restored frontend email notification.
+* 2.42.2 Fix API Key validation issue.
+* 2.42.1 Tested up to WordPress 7.0.
+* 2.42.0 Added AI bots to the crawler lists.
+* 2.41.2 Tested up to WordPress 6.9.
+* 2.41.1 Fixed "Download IPv4 database only" checkbox was ignore during database update.
+* 2.41.0 Added Perplexity bot in crawler list.
+* 2.40.0 Added ability to flush cached data.
+* 2.39.5 Fixed issue saving backend error page.
+* 2.39.4 Removed internal table updates.
+* 2.39.3 Fixed statistics log stopped.
+* 2.39.2 Minor bugs fix.
+* 2.39.1 Required PHP 7.4 and above. Fixed default fields value.
+* 2.39.0 Improved JavaScript and backend codes.
+* 2.38.14 Security fixes.
+* 2.38.13 Updated crawler list. Minor security updates.
+* 2.38.12 Tested up to WordPress 6.8.
+* 2.38.11 Fixed nonce issue on saving changes.
+* 2.38.10 Fixed security checks on settings page.
+* 2.38.9 Fixed XSS vulnerabilities on admin_init function.
+* 2.38.8 Fixed restore function.
+* 2.38.7 Fixed link in default 403 page design.
+* 2.38.6 Updated default 403 page design.
+* 2.38.5 Updated default 403 page design.
+* 2.38.4 Fixed vulnerability in restore.
+* 2.38.3 Improved external calls error handling.
+* 2.38.2 Fixed Javascript selector.
+* 2.38.1 Able to detect more cache plugins.
+* 2.38.0 Added more crawlers into the list and some improvements.
+* 2.37.2 Clean up all options after uninstall.
+* 2.37.1 Tested up to WordPress 6.7.
+* 2.37.0 Added emergency stop action when secret code is provided.
+* 2.36.2 Minor update.
+* 2.36.1 Fixed JavaScript conflict on setup wizard.
+* 2.36.0 Added feature to override real IP header.
+* 2.35.1 Tested up to WordPress 6.6.
+* 2.35.0 Added backup/restore feature.
+* 2.34.8 Fixed precision warnings.
+* 2.34.7 Fixed CIDR matching in IPv6.
+* 2.34.6 Tested up to WordPress 6.5.1.
+* 2.34.5 Removed BIN database warning if Web service is used.
+* 2.34.4 Fixed CSRF issues.
+* 2.34.3 Fixed CSRF replace on API key value.
+* 2.34.2 Fixed decompress issue in Linux environment.
+* 2.34.1 Fixed SQL statement error.
+* 2.34.0 Updated setup wizard to include IP2Location.io Geolocation API service.
+* 2.33.7 Fixed value returned by get_current_url function.
+* 2.33.6 Fixed deprecated warning messages in PHP 8.
+* 2.33.5 Fixed undefined constants.
+* 2.33.4 Added a private key to protect debug log.
+* 2.33.3 Randomize debug log to protect unwanted access.
+* 2.33.2 Tested up to WordPress 6.4.1.
+* 2.33.1 Fixed string casting in PHP 8.x.
+* 2.33.0 Enabled pasting multiple IP addresses in blacklist/whitelist. Minor bugs fixed.
+* 2.32.4 Fixed undefined constant error.
+* 2.32.3 Fixed the proxy lookup issue when using IP2Location.io.
+* 2.32.2 Fixed database download issue for some users.
+* 2.32.1 Improved IP matching for IPv6.
+* 2.32.0 Added button to reset auto blacklist log.
+* 2.31.0 Added IP detection for website behind Securi firewall.
+* 2.30.2 Fixed CIDR function error.
+* 2.30.1 Improved accuracy of IP detection with CloudFlare.
+* 2.30.0 Improved IP detection for reverse proxy and CloudFlare services.
+* 2.29.2 Stop obtain client IP from custom header to prevent IP spoofing.
+* 2.29.1 Updated documentation and UI tweaks.
+* 2.28.9 Fixed undefined array key warning.
+* 2.28.8 Tested up to WordPress 6.2.
+* 2.28.7 Improve I18N Issues. (Credit: Alex Lion)
+* 2.28.6 Added source field into API web service.
+* 2.28.5 Updated to use IP2Location.io IP Geolocation API.
+* 2.28.4 Fixed error when running in wpcron.
+* 2.28.3 Updated "Requires at least" information.
+* 2.28.2 Tested up to WordPress 6.1.
+* 2.28.1 Prevent email notification when a blacklisted IP is blocked.
+* 2.28.0 Included automatic blacklist on frontend.
+* 2.27.1 Fixed typo.
+* 2.27.0 Added CIDR format supports in whitelist/blacklist. Added automatic blacklist when exceeding threshold.
+* 2.26.16 Added sorting in whitelist & blacklist. Fixed minor bugs.
+* 2.26.15 Fixed whitelist/blacklist get wiped out when inserting a reserved IP address.
+* 2.26.14 Tested up to WordPress 6.0.
+* 2.26.13 Fixed cache warning message.
+* 2.26.12 Fixed local cache storage issue.
+* 2.26.11 Further improve plugin security level.
+* 2.26.10 Migrated remote CDN scripts to host locally.
+* 2.26.9 Fixed XSS reported in https://www.exploit-db.com/exploits/50709
+* 2.26.8 Sanitized inputs to increase security level.
+* 2.26.7 Tested up to WordPress 5.9.
+* 2.26.6 Improved security against CSRF by adding nonces.
+* 2.26.5 Fixed security issues with CSRF.
+* 2.26.4 Removed missing Javascript.
+* 2.26.3 Updated default blocking template.
+* 2.26.2 Fixed header warnings.
+* 2.26.1 Fixed IP2Proxy database download.
+* 2.26.0 Performance tuning and code fixes.
+* 2.25.16 Fixed administrator notice keep showing after dismissed.
+* 2.25.15 Fixed setup issue for commercial database.
+* 2.25.14 Fixed incorrect country detected when proxy database enabled.
+* 2.25.13 Fixed library for backward compatibilities.
+* 2.25.12 Updated EU countries list.
+* 2.25.11 Fixed whitespace issue in Ajax callings.
+* 2.25.10 Use PX2 database as default for proxy lookup.
+* 2.25.9 Fixed file permission issues for some users.
+* 2.25.8 Improved manually uploaded BIN database detection.
+* 2.25.7 Removed memory restriction on IP2Proxy database download.
+* 2.25.6 Fixed missing default value on activate.
+* 2.25.5 Fixed IP2Proxy library to support PHP 7.0 and below.
+* 2.25.4 Prevent web browser from caching plugin scripts.
+* 2.25.3 Added bcmath extension checking during setup.
+* 2.25.2 Fixed setup guide issues due to memory limit when downloading IP2Proxy database.
+* 2.25.1 Fixed download issues for LITE users.
+* 2.25.0 Improved UI and added setup guide for new user.
+* 2.24.1 Tested up to WordPress 5.6.
+* 2.24.0 Added tour guide for new user.
+* 2.23.1 Updated IP2Location library to support earlier version of PHP.
+* 2.23.0 Updated file structures to use composer for IP2Location libraries.
+* 2.22.1 Minor UI update.
+* 2.22.0 Added support for blocking using proxy type.
+* 2.21.2 Fixed deactivation issue when conflicting with other plugins.
+* 2.21.1 Tested with WordPress 5.5.
+* 2.21.0 Added URL in email notification.
+* 2.20.2 Fixed warning when IP2Proxy database is not in use.
+* 2.20.1 Updated IP2Location library to support older PHP version.
+* 2.20.0 Implemented internal cache and fixed several bugs.
+* 2.19.21 Cleaned up codes and sanitized user inputs.
+* 2.19.20 Fixed variable error.
+* 2.19.19 Added attribution instructions.
+* 2.19.18 Fixed deactivation issue.
+* 2.19.17 Fixed version issue.
+* 2.19.16 Updated readme.txt.
+* 2.19.15 Tested with WordPress 5.4.
+* 2.19.14 Fixed pop out reminder not hiding.
+* 2.19.13 Fixed notification email recipient not saving.
+* 2.19.12 Increased timeout in BIN download.
+* 2.19.11 Improved UI.
+* 2.19.10 Fixed typo.
+* 2.19.9 Minor fixes.
+* 2.19.8 Added feedback request.
+* 2.19.7 Tested with WordPress 5.3.2.
+* 2.19.6 Prevented empty API key submission in settings page.
+* 2.19.5 Updated IP2Location library to 8.1.0.
+* 2.19.4 Fixed backend page detection.
+* 2.19.3 Fixed infinite redirection when using custom page.
+* 2.19.2 Removed debug message.
+* 2.19.1 Minor bugs fixed.
+* 2.19.0 Multiple features enhanced.
+* 2.18.1 Fixed minor bugs.
+* 2.18.0 Added support for dynamic admin page.
+* 2.17.6 Added FeedBurner into bot list.
+* 2.17.5 Bug fixes.
+* 2.17.4 Updated manual upload instructions.
+* 2.17.3 Fixed issue download token not saved.
+* 2.17.2 Fixed IP2Location BIN database not downloading.
+* 2.17.1 Fixed BIN database download issues.
+* 2.17.0 Migrated BIN database directory to WordPress upload directory to prevent BIN files get deleted during updates. Grouped same visitor in debugging log.
+* 2.16.0 Fixed country grouping issues.
+* 2.15.3 Updated documentation links.
+* 2.15.2 Tested up to WordPress 5.1.1.
+* 2.15.1 Fixed IP2Location API check credit interface.
+* 2.15.0 Upgraded IP2Location API to v2. Added additional checks for log table.
+* 2.14.6 Fixed database file detection in both Windows and Linux environment.
+* 2.14.5 Abort blocking when IP2Location database is missing or corrupted to prevent administrator get locked.
+* 2.14.4 BIN database no longer shipped together to prevent local copy being overwritten. Prevented IP2Location & IP2Proxy database removing each other during a database update.
 * 2.14.3 Tested with WordPress 5.0.1.
 * 2.14.2 Fixed IP detection when server forwarded wrong IP address.
 * 2.14.1 Updated country list based on latest ISO-3166 standards.
@@ -108,7 +294,7 @@ Send us email at support@ip2location.com
 * 2.8.8 Minor changes.
 * 2.8.7 Minor update.
 * 2.8.6 Added Serbia in the country list.
-* 2.8.5 Only adminstrators will be listed in notification email list.
+* 2.8.5 Only administrators will be listed in notification email list.
 * 2.8.4 Fixed warnings message when there is no data in statistic charts.
 * 2.8.3 Fixed charts alignment issues when viewing with smaller screen.
 * 2.8.2 Separated charts into frontend and backend.
@@ -177,21 +363,22 @@ Send us email at support@ip2location.com
 1. Search for "IP2Location Country Blocker".
 1. Click on *Install Now* to install the plugin.
 1. Click on *Activate* button to activate the plugin.
-1. Download IP2Location database from https://lite.ip2location.com/database/ip-country (Free) or https://www.ip2location.com/databases/db1-ip-country (Commercial).
-1. Download IP2Proxy database from https://lite.ip2location.com/database/px1-ip-country (Free) or https://www.ip2location.com/databases/px1-ip-country (Commercial).
-1. Decompress the .BIN file and upload to `wp-content/plugins/ip2location-country-blocker`.
-1. If you have IP2Location Web service purchased at https://www.ip2location.com/web-service, insert your API key in the Settings tab.
-1. If you have IP2Proxy Web service purchased at https://www.ip2location.com/ip2proxy-web-service, insert your API key in the Settings tab.
+1. Register a download account https://lite.ip2location.com (Free) or https://www.ip2location.com (Commercial).
+1. Get the download token from your account page.
+1. Go to "Country Blocker" form WordPress sidebar.
+1. Go through the setup wizard step by step.
 1. You can now start using IP2Location Country Blocker to block visitors.
 
 ### Manual Installation
-1. Upload the plugin to `/wp-content/plugins/ip2location-country-blocker` directory.
+1. Upload the plugin to `/wp-content/uploads/ip2location` directory.
 1. Activate the plugin through the 'Plugins' menu in WordPress.
 1. Download IP2Location database from https://lite.ip2location.com/database/ip-country (Free) or https://www.ip2location.com/databases/db1-ip-country (Commercial).
 1. Download IP2Proxy database from https://lite.ip2location.com/database/px1-ip-country (Free) or https://www.ip2location.com/databases/px1-ip-country (Commercial).
-1. Decompress the .BIN file and upload to `wp-content/plugins/ip2location-country-blocker`.
+1. Decompress the .BIN file and upload to `wp-content/uploads/ip2location`.
 1. If you have IP2Location Web service purchased at https://www.ip2location.com/web-service, insert your API key in the Settings tab.
 1. If you have IP2Proxy Web service purchased at https://www.ip2location.com/ip2proxy-web-service, insert your API key in the Settings tab.
 1. You can now start using IP2Location Country Blocker to block visitors.
 
 Please take note that this plugin requires minimum **PHP version 5.4**.
+
+* If you are using IP2Location LITE database, please follow [these instructions](https://blog.ip2location.com/knowledge-base/how-to-add-an-attribution-in-WordPress-when-using-ip2location-lite-database/) to add attribution into your website.
